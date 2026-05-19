@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol | Arıg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <style>
+        /* Logo Stili (Giriş Sayfasıyla Aynı) */
+        .logo-login {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        .logo-login img {
+            width: 180px;
+            height: auto;
+            max-width: 100%;
+        }
+
+        /* Body Padding Sıfırlama */
+        body.login-body {
+            padding-top: 0;
+        }
+
+        /* Modal ve Diğer Stiller */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); z-index: 99999;
+            display: none; justify-content: center; align-items: center;
+            backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content {
+            background: #fff; width: 90%; max-width: 500px; border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden;
+            transform: translateY(20px); transition: transform 0.3s ease;
+            display: flex; flex-direction: column; max-height: 80vh;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-header {
+            padding: 20px 25px; border-bottom: 1px solid #eee; display: flex;
+            justify-content: space-between; align-items: center; background-color: #F5EFE6;
+        }
+        .modal-header h3 { margin: 0; font-family: "RL Folklor", serif; color: #4A3B32; font-size: 20px; }
+        .close-modal { background: none; border: none; font-size: 20px; color: #999; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: #E63946; }
+        .modal-body-text { padding: 25px; overflow-y: auto; font-size: 14px; color: #555; line-height: 1.6; text-align: left; }
+        .modal-body-text h4 { color: #D4A373; margin-top: 15px; margin-bottom: 5px; font-size: 15px; font-weight: 700; }
+        .modal-footer { padding: 15px 25px; border-top: 1px solid #eee; background-color: #fff; }
+        
+        .checkbox-row {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+            font-size: 13px; color: #666; position: relative; z-index: 20;
+        }
+
+        #toast-container {
+            position: fixed; top: 20px; right: 20px; z-index: 100000;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            
+            <div class="login-image">
+                  <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=1000&auto=format&fit=crop" alt="Arıg Mutfak">
+                
+                <div class="login-overlay">
+                    <h2>Aramıza Katıl!</h2>
+                    <p>Glutensiz, güvenilir ve lezzetli bir dünya için ilk adımı at. Arıg ailesi seni bekliyor.</p>
+                </div>
+            </div>
+
+            <div class="login-form-area">
+                <a href="index.html" class="logo-login">
+                    <img src="img/arig-logo.svg" alt="Arıg Logo">
+                </a>
+
+                <h3>Hesap Oluştur</h3>
+                <p class="login-subtext">Hızlıca üye ol ve avantajları kaçırma.</p>
+
+                <form id="registerForm">
+                    <div class="input-group-login">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="Adınız Soyadınız" required>
+                    </div>
+
+                    <div class="input-group-login">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="E-posta Adresi" required>
+                    </div>
+
+                    <div class="input-group-login">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Şifre" required>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="terms" style="width: 16px; height: 16px; accent-color: #D4A373; cursor: pointer;" required>
+                        <span>
+                            <a href="#" id="openTermsBtn" style="text-decoration: underline; color: #D4A373; font-weight: 700;">Kullanım Koşullarını</a> 
+                            <label for="terms" style="cursor: pointer;">okudum, kabul ediyorum.</label>
+                        </span>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit" id="submitBtn">KAYIT OL</button>
+                </form>
+
+                <div class="signup-link">
+                    <p>Zaten hesabın var mı? <a href="giris.html">Giriş Yap</a></p>
+                    <p style="margin-top: 10px;"><a href="index.html" style="color: #999; font-weight: 400; font-size: 12px;"><i class="fa-solid fa-arrow-left"></i> Ana Sayfaya Dön</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kullanım Koşulları</h3>
+                <button id="closeTermsBtn" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body-text">
+                <h4>1. Taraflar</h4>
+                <p>İşbu sözleşme Arıg Teknoloji A.Ş. ile kullanıcı arasında düzenlenmiştir.</p>
+                
+                <h4>2. Hizmetin Tanımı</h4>
+                <p>Arıg, glutensiz ürünlerin analizi ve satışı konusunda hizmet veren bir platformdur.</p>
+
+                <h4>3. Kullanıcı Sorumlulukları</h4>
+                <p>Kullanıcı, sisteme girdiği bilgilerin doğruluğundan sorumludur. Analiz sonuçları tavsiye niteliğindedir.</p>
+
+                <h4>4. Gizlilik</h4>
+                <p>Kişisel verileriniz KVKK kapsamında korunmaktadır ve üçüncü şahıslarla paylaşılmaz.</p>
+                
+                <br>
+                <p style="font-size: 11px; color: #999;">Son Güncelleme: 18 Aralık 2025</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-login-submit" id="acceptTermsBtn" style="margin-top: 0; background-color: #2A9D8F;">Okudum, Anladım</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+        <div class="mm-header">
+            <h3>Menü</h3>
+            <button id="closeMobileMenuBtn" class="mm-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <div class="mm-content">
+            <ul class="mm-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+                <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+                <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+                <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+                <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+                <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+            </ul>
+
+            <div class="mm-footer">
+                <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+                <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal İşlemleri
+            const modal = document.getElementById('termsModal');
+            const openBtn = document.getElementById('openTermsBtn');
+            const closeBtn = document.getElementById('closeTermsBtn');
+            const acceptBtn = document.getElementById('acceptTermsBtn');
+            const checkbox = document.getElementById('terms');
+
+            if(modal && openBtn) {
+                openBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                });
+                closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+                
+                if(acceptBtn) {
+                    acceptBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        modal.classList.remove('active');
+                        if(checkbox) checkbox.checked = true;
+                    });
+                }
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.classList.remove('active');
+                });
+            }
+
+            // Kayıt Formu
+            const form = document.getElementById('registerForm');
+            const btn = document.getElementById('submitBtn');
+
+            if(form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const originalText = btn.innerText;
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> KAYDEDİLİYOR...';
+                    btn.style.opacity = '0.8';
+
+                    setTimeout(() => {
+                        showToast('Hesabınız başarıyla oluşturuldu! Yönlendiriliyorsunuz...');
+                        btn.innerHTML = '<i class="fa-solid fa-check"></i> KAYIT BAŞARILI';
+                        btn.style.backgroundColor = '#2A9D8F';
+
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 2000);
+                    }, 1500);
+                });
+            }
+
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.style.cssText = `
+                    background-color: #fff; color: #333; padding: 15px 25px;
+                    border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                    display: flex; align-items: center; gap: 12px;
+                    font-size: 14px; font-weight: 600;
+                    border-left: 5px solid #2A9D8F; animation: slideIn 0.3s ease;
+                    min-width: 300px;
+                `;
+                toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #2A9D8F; font-size: 18px;"></i> ${message}`;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 500);
+                }, 3000);
+            }
+
+            const styleSheet = document.createElement("style");
+            styleSheet.innerText = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        });
+    </script>
+</body>
+</html>

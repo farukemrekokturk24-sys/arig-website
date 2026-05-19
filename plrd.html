@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karavan Hatırası | Arıg x Eti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+        :root {
+            --h-bg: #F5EFE6;
+            --h-dark: #4A3B32;
+            --h-gold: #D4A373;
+            --h-gray: #7D6B61;
+            --font-main: 'Bahnschrift', sans-serif;
+            --font-alt: 'Poppins', sans-serif;
+            --font-head: 'RL Folklor', 'Bahnschrift', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: var(--font-main);
+            background: var(--h-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-header img {
+            height: 50px;
+            margin-bottom: 15px;
+        }
+        .page-header h1 {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            color: var(--h-gold);
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .page-header p {
+            color: #ccc;
+            font-family: var(--font-alt);
+            font-size: 14px;
+        }
+
+        .photo-booth-container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .vintage-camera-wrapper {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            position: relative;
+            background: #2a2a2a;
+            border-radius: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 20px 50px rgba(0,0,0,0.6);
+            border: 4px solid #444;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .vintage-camera-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/leather.png');
+            opacity: 0.4;
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .camera-lens-area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #111;
+            border-radius: 12px;
+            border: 6px solid #1a1a1a;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.5);
+            overflow: hidden;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+        .camera-lens-area video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            filter: contrast(1.1) saturate(1.1) sepia(0.2);
+        }
+
+        .viewfinder-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 3px solid rgba(255,255,255,0.1);
+            z-index: 3;
+            pointer-events: none;
+        }
+        .rec-dot {
+            position: absolute;
+            top: 12px; right: 12px;
+            width: 10px; height: 10px;
+            background: #e30613;
+            border-radius: 50%;
+            animation: recBlink 1.5s infinite;
+        }
+        @keyframes recBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .shutter-btn-wrapper {
+            width: 65px; height: 65px;
+            background: linear-gradient(180deg, #ddd 0%, #999 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 2px 3px rgba(255,255,255,0.3);
+            z-index: 2;
+            transition: transform 0.1s;
+        }
+        .shutter-btn-wrapper:active { transform: scale(0.92); }
+        .shutter-btn-inner {
+            width: 50px; height: 50px;
+            background: linear-gradient(180deg, #f5f5f5 0%, #ccc 100%);
+            border-radius: 50%;
+            border: 3px solid #aaa;
+        }
+
+        .photo-slot {
+            width: 80%; height: 10px;
+            background: #111;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .polaroid-container {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 380px;
+            perspective: 1000px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .polaroid-frame {
+            background: #fff;
+            padding: 15px 15px 20px 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid #eaddc7;
+            position: relative;
+            transform-origin: top center;
+            transform: translateY(-100px) scale(0.5);
+            opacity: 0;
+            filter: sepia(0.5);
+            margin-top: -30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: auto;
+        }
+
+        .polaroid-frame.slide-out {
+            animation: slideOutAndCenter 2s forwards cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 1;
+            filter: sepia(0) blur(0);
+        }
+
+        @keyframes slideOutAndCenter {
+            0% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+            15% { opacity: 1; }
+            40% { transform: translateY(40px) scale(0.8) rotate(2deg); }
+            100% { transform: translateY(-260px) scale(1.1) rotate(-3deg); }
+        }
+
+        .polaroid-frame.developed {
+            filter: blur(0px) sepia(0);
+        }
+
+        .polaroid-frame img.main-photo {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            background: #222;
+            border: 1px solid #ddd;
+        }
+
+        .polaroid-text {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .polaroid-text span {
+            font-family: 'Caveat', cursive, sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1;
+            text-align: center;
+        }
+        .polaroid-text .p-logos {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .polaroid-text .p-logos img {
+            height: 40px;
+            object-fit: contain;
+            max-width: 100px;
+        }
+
+        .developing-hint {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-family: var(--font-main);
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.5s;
+            z-index: 10;
+            white-space: nowrap;
+        }
+        .developing-hint i { font-size: 24px; margin-bottom: 5px; display: block; animation: shakeHand 1s infinite alternate; }
+        @keyframes shakeHand { 0% { transform: rotate(-15deg); } 100% { transform: rotate(15deg); } }
+        .polaroid-frame.developed .developing-hint { opacity: 0; }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #fff;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.1s ease-out;
+        }
+
+        .share-btns {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+            margin-top: 30px;
+            z-index: 100;
+        }
+        .share-btns button {
+            background: #fff;
+            width: auto;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--h-gold);
+            cursor: pointer;
+            font-weight: bold;
+            font-family: var(--font-main);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+            color: var(--h-dark);
+        }
+        .share-btns button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 { font-size: 1.8rem; }
+            .vintage-camera-wrapper { max-width: 100%; padding: 15px; }
+            .polaroid-frame img.main-photo { height: 250px; }
+            .share-btns { flex-wrap: wrap; gap: 8px; }
+            .share-btns button { padding: 10px 14px; font-size: 12px; }
+            @keyframes slideOutAndCenter {
+                0% { transform: translateY(-80px) scale(0.5); opacity: 0; }
+                15% { opacity: 1; }
+                40% { transform: translateY(30px) scale(0.7) rotate(2deg); }
+                100% { transform: translateY(-200px) scale(0.95) rotate(-3deg); }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1>Karavan Hatırası</h1>
+        <p>Karavandaki anınızı fotoğraflayın, bu deneyimi unutulmaz kılın.</p>
+    </div>
+
+    <!-- Arkaplan koyulaşma overlay -->
+    <div id="darkOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0); pointer-events:none; z-index:40; transition: background 0.8s ease;"></div>
+
+    <div id="flashEffect" class="flash-overlay"></div>
+
+    <div class="photo-booth-container">
+        <div class="vintage-camera-wrapper">
+
+            <div class="camera-lens-area">
+                <div class="viewfinder-overlay">
+                    <div class="rec-dot"></div>
+                </div>
+                <video id="cameraStream" autoplay playsinline></video>
+            </div>
+
+            <div class="shutter-btn-wrapper" onclick="takePhoto()">
+                <div class="shutter-btn-inner"></div>
+            </div>
+
+            <div class="photo-slot"></div>
+
+            <div class="polaroid-container" id="polaroidArea">
+                <div class="polaroid-frame" id="polaroidFrame">
+                    <img id="domPhotoResult" class="main-photo" src="" alt="Hatıra">
+                    <div class="polaroid-text">
+                        <span>Glutensiz Karavan Hatırası</span>
+                        <span id="polaroidDateStr" style="font-family: var(--font-alt); font-size: 13px; color: #888; font-weight: 600; margin: 4px 0;"></span>
+                        <div class="p-logos">
+                            <img src="img/arig-logo.svg" style="height:38px; width:auto;"><img src="img/etilogopng.png" style="height:38px; width:auto;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="share-btns" id="shareBtnsGroup">
+            <button onclick="downloadPhoto()"><i class="fa-solid fa-download"></i> İndir</button>
+            <button style="border-color: #000; color: #000;" onclick="shareSocial('twitter')"><i class="fa-brands fa-x-twitter"></i></button>
+            <button style="border-color: #E1306C; color: #E1306C;" onclick="window.open('https://www.instagram.com/glutensizarig/','_blank')"><i class="fa-brands fa-instagram"></i></button>
+            <button style="border-color: #25D366; color: #25D366;" onclick="shareSocial('whatsapp')"><i class="fa-brands fa-whatsapp"></i></button>
+            <button style="border-color: var(--h-dark);" onclick="retakePhoto()"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+    </div>
+
+    <canvas id="hiddenPhotoCanvas" style="display:none;"></canvas>
+
+    <script>
+        let streamRef = null;
+
+        // Sayfa açıldığında otomatik kamerayı başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            startCamera();
+        });
+
+        function startCamera() {
+            document.getElementById('polaroidArea').style.display = 'none';
+            document.getElementById('polaroidFrame').classList.remove('slide-out', 'developed');
+            document.getElementById('shareBtnsGroup').style.display = 'none';
+
+            const video = document.getElementById('cameraStream');
+            video.style.display = 'block';
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+                .then(function(stream) {
+                    streamRef = stream;
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch(function(error) {
+                    console.error("Kamera erişim hatası: ", error);
+                    alert("Kameranıza erişilemedi. Lütfen tarayıcı izinlerinizi kontrol edin.");
+                });
+            } else {
+                alert("Tarayıcınız kamera erişimini desteklemiyor.");
+            }
+        }
+
+        function takePhoto() {
+            const video = document.getElementById('cameraStream');
+            const hiddenCanvas = document.getElementById('hiddenPhotoCanvas');
+            const ctx = hiddenCanvas.getContext('2d');
+
+            // Flaş Efekti
+            const flash = document.getElementById('flashEffect');
+            flash.style.opacity = '1';
+            setTimeout(() => { flash.style.opacity = '0'; }, 150);
+
+            // Yüksek Çözünürlüklü Polaroid
+            hiddenCanvas.width = 800;
+            hiddenCanvas.height = 1000;
+
+            // Beyaz Arka Plan
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, hiddenCanvas.width, hiddenCanvas.height);
+
+            // Video Karesi
+            const size = Math.min(video.videoWidth, video.videoHeight);
+            const startX = (video.videoWidth - size) / 2;
+            const startY = (video.videoHeight - size) / 2;
+
+            // Aynala
+            ctx.save();
+            ctx.translate(hiddenCanvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, startX, startY, size, size, 40, 40, 720, 720);
+            ctx.restore();
+
+            // Çerçeve
+            ctx.strokeStyle = '#eaddc7';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(40, 40, 720, 720);
+
+            // Yazılar
+            ctx.fillStyle = '#4A3B32';
+            ctx.font = 'bold 50px "Caveat", cursive, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Glutensiz Karavan Hatirasi', 400, 830);
+
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('tr-TR');
+            ctx.font = '600 20px "Poppins", sans-serif';
+            ctx.fillStyle = '#7D6B61';
+            ctx.fillText(dateStr, 400, 870);
+
+            ctx.font = '24px "Poppins", sans-serif';
+            ctx.fillStyle = '#7D6B61';
+            ctx.fillText('Arıg x Eti', 400, 915);
+
+            // DOM'daki polaroid fotoğrafı
+            const rawCanvas = document.createElement('canvas');
+            rawCanvas.width = size;
+            rawCanvas.height = size;
+            const rCtx = rawCanvas.getContext('2d');
+            rCtx.translate(size, 0);
+            rCtx.scale(-1, 1);
+            rCtx.drawImage(video, startX, startY, size, size, 0, 0, size, size);
+
+            document.getElementById('domPhotoResult').src = rawCanvas.toDataURL('image/png');
+            document.getElementById('polaroidDateStr').innerText = dateStr;
+
+            // Kamerayı kapat
+            if (streamRef) {
+                streamRef.getTracks().forEach(track => track.stop());
+                streamRef = null;
+            }
+
+            // Arkaplanı koyulaştır
+            document.getElementById('darkOverlay').style.background = 'rgba(0,0,0,0.5)';
+
+            // Polaroid Animasyonu - gerçek polaroid gibi önce karanlık, sonra yavaşça beliriyor
+            setTimeout(() => {
+                document.getElementById('polaroidArea').style.display = 'flex';
+
+                // Fotoğrafı başta karanlık göster (gerçek polaroid efekti)
+                const photoImg = document.getElementById('domPhotoResult');
+                photoImg.style.filter = 'brightness(0)';
+                photoImg.style.transition = 'filter 3s ease-in-out';
+
+                setTimeout(() => {
+                    document.getElementById('polaroidFrame').classList.add('slide-out');
+
+                    // 1 saniye sonra fotoğraf yavaşça belirmeye başlasın
+                    setTimeout(() => {
+                        photoImg.style.filter = 'brightness(1)';
+                    }, 1000);
+
+                    // 4 saniye sonra paylaş butonları gözüksün
+                    setTimeout(() => {
+                        document.getElementById('shareBtnsGroup').style.display = 'flex';
+                    }, 4000);
+                }, 50);
+            }, 300);
+        }
+
+        function retakePhoto() {
+            document.getElementById('darkOverlay').style.background = 'rgba(0,0,0,0)';
+            startCamera();
+        }
+
+        function downloadPhoto() {
+            const canvas = document.getElementById('hiddenPhotoCanvas');
+            const link = document.createElement('a');
+            link.download = 'Glutensiz_Karavan_Hatirasi.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function shareSocial(platform) {
+            const text = "Glutensiz Karavan'ı ziyaret ettim! 🚐 Sen de bu harika deneyime katıl. @glutensizarig @etipronot";
+            const url = window.location.href;
+
+            if (platform === 'twitter') {
+                window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+            } else if (platform === 'whatsapp') {
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text + " " + url)}`, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

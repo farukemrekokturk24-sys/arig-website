@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesabım | Arıg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+    <div id="announcement-bar" class="announcement-bar">
+        <p>🎉 <strong>HOŞ GELDİNİZ!</strong> İlk siparişinize özel %10 indirim kodu: <strong>ARIG10</strong> 🎁</p>
+        <button id="closeAnnouncement"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+   <header>
+    <div class="container header-grid">
+        
+        <nav class="nav-left desktop-only">
+            <ul>
+                <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="market.html" class="nav-link">Market</a></li>
+                <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="profile-section">
+        <div class="container profile-container">
+            
+            <aside class="profile-sidebar">
+                <div class="user-summary">
+                    <div class="user-avatar">FE</div>
+                    <div class="user-info">
+                        <h4>Faruk Emre</h4>
+                        <span>faruk@arig.com</span>
+                    </div>
+                </div>
+                <ul class="profile-menu">
+                    <li class="active"><a href="#"><i class="fa-solid fa-box-open"></i> Siparişlerim</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot"></i> Adreslerim</a></li>
+                    <li><a href="favoriler.html"><i class="fa-solid fa-heart"></i> Favorilerim</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Hesap Ayarları</a></li>
+                    <li class="logout"><a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a></li>
+                </ul>
+            </aside>
+
+            <main class="profile-content">
+                <h3>Sipariş Geçmişi</h3>
+                
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <span class="order-date">30 Kasım 2025</span>
+                            <span class="order-no">Sipariş #ARG-811718</span>
+                        </div>
+                        <span class="order-status preparing"><i class="fa-solid fa-fire-burner"></i> Hazırlanıyor</span>
+                    </div>
+                    <div class="order-items-preview">
+                        <img src="https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?q=80&w=200&auto=format&fit=crop" alt="Un">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=200&auto=format&fit=crop" alt="Kurabiye">
+                        <span class="more-items">+2 ürün daha</span>
+                    </div>
+                    <div class="order-footer">
+                        <strong>Toplam: 420.50₺</strong>
+                        <button class="btn-track">Kargo Takip</button>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <span class="order-date">15 Kasım 2025</span>
+                            <span class="order-no">Sipariş #ARG-102933</span>
+                        </div>
+                        <span class="order-status delivered"><i class="fa-solid fa-check"></i> Teslim Edildi</span>
+                    </div>
+                    <div class="order-items-preview">
+                        <img src="https://images.unsplash.com/photo-1599639668350-620a240d9983?q=80&w=200&auto=format&fit=crop" alt="Makarna">
+                    </div>
+                    <div class="order-footer">
+                        <strong>Toplam: 85.50₺</strong>
+                        <button class="btn-outline-small">Tekrar Sipariş Ver</button>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header-panel"><h3>Sepetim (<span id="cartTotalCount">0</span>)</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="cart-items-container" id="cartItemsContainer"><div class="empty-cart-msg"><i class="fa-solid fa-basket-shopping"></i><p>Sepetin boş.</p></div></div>
+        <div class="cart-footer-panel"><div class="cart-total-row"><span>Toplam:</span><strong id="cartTotalPrice">0.00₺</strong></div><button class="btn-checkout">SEPETİ ONAYLA</button></div>
+    </aside>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col"><h4>ARIG.</h4><p>Glutensiz yaşamın güvenilir ekosistemi.</p></div>
+            <div class="col links-col"><h4>KEŞFET</h4><ul><li><a href="index.html#app-download">Uygulama</a></li><li><a href="market.html">Market</a></li><li><a href="blog.html">Blog</a></li><li><a href="eti.html">Glutensiz Karavan</a></li></ul></div>
+            <div class="col links-col"><h4>KURUMSAL</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="gizlilik.html">Gizlilik</a></li></ul></div>
+            <div class="col newsletter-col"><h4>BÜLTEN</h4><div class="input-group"><input type="email" placeholder="E-posta"><button><i class="fa-solid fa-paper-plane"></i></button></div></div>
+        </div>
+        <div class="copyright"><p>&copy; 2026 Arıg Teknoloji.</p></div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ev</span></a>
+        <a href="market.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i><span>Market</span></a>
+        <div class="nav-item center" onclick="toggleCart()">
+            <div class="nav-cart-btn"><i class="fa-solid fa-basket-shopping"></i></div>
+        </div>
+        <a href="tarifler.html" class="nav-item"><i class="fa-solid fa-utensils"></i><span>Tarif</span></a>
+        <a href="profil.html" class="nav-item"><i class="fa-regular fa-user"></i><span>Profil</span></a>
+    </div>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+
+</body>
+<div id="toast-container"></div>
+</html>

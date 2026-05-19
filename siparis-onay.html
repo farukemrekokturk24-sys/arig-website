@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siparişiniz Alındı | Arıg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <style>
+        /* Sipariş Onay Sayfasına Özel Ek Stiller */
+        .success-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: #fcfcfc;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-box {
+            background: #fff;
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        /* İKON RENGİ GÜNCELLENDİ: Koyu Kahve */
+        .success-icon-animated {
+            font-size: 4rem;
+            color: #4A3B32; /* Marka Rengi */
+            margin-bottom: 20px;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .success-box h1 {
+            font-family: 'RL Folklor', serif;
+            color: #4A3B32;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .success-subtext {
+            color: #666;
+            font-family: 'Bahnschrift', sans-serif;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .order-number-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            display: inline-block;
+            font-family: 'Bahnschrift', sans-serif;
+            color: #4A3B32;
+            border: 1px dashed #ddd;
+        }
+
+        .order-number-box strong {
+            color: #D4A373;
+            font-size: 1.2rem;
+            margin-left: 5px;
+        }
+
+        /* Adım Göstergesi (Stepper) */
+        .order-steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step-line-bg {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #eee;
+            z-index: 1;
+        }
+
+        /* İLERLEME ÇUBUĞU RENGİ: Koyu Kahve */
+        .step-line-progress {
+            width: 15%;
+            height: 100%;
+            background: #4A3B32; /* Marka Rengi */
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 25%;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: #ccc;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        /* AKTİF ADIM RENGİ: Koyu Kahve */
+        .step.active .step-icon {
+            border-color: #4A3B32; /* Marka Rengi */
+            background: #4A3B32; /* Marka Rengi */
+            color: #fff;
+        }
+
+        .step span {
+            font-size: 12px;
+            color: #999;
+            display: block;
+        }
+
+        .step.active span {
+            color: #4A3B32;
+            font-weight: 600;
+        }
+
+        .btn-back-home {
+            display: inline-block;
+            background-color: #D4A373;
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Bahnschrift', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-back-home:hover {
+            background-color: #4A3B32; /* Hoverda koyu kahve */
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 59, 50, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-grid">
+            <nav class="nav-left desktop-only">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="market.html" class="nav-link">Market</a></li>
+                    <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+                </ul>
+            </nav>
+
+            <div class="logo-area">
+                <a href="index.html">
+                    <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+                </a>
+            </div>
+
+            <nav class="nav-right desktop-only">
+                <ul class="secondary-links">
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                    <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+                </ul>
+
+                <div class="action-group">
+                    <div class="cart-icon" id="cartBtn">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <span class="divider"></span>
+                    <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+                </div>
+            </nav>
+
+            <div class="hamburger-menu" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="success-section">
+        <div class="success-box">
+            
+            <div class="success-icon-animated">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <h1>SİPARİŞ ALINDI!</h1>
+            <p class="success-subtext">Siparişiniz başarıyla bize ulaştı. Glutensiz paketiniz en kısa sürede hazırlanıp kargoya teslim edilecektir.</p>
+            
+            <div class="order-number-box">
+                <span>Sipariş Numaranız:</span>
+                <strong id="orderNumber">...</strong>
+            </div>
+
+            <div class="order-steps-container">
+                <div class="step-line-bg">
+                    <div class="step-line-progress"></div>
+                </div>
+                
+                <div class="step active">
+                    <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                    <span>Onaylandı</span>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <span>Hazırlanıyor</span>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <span>Kargoda</span>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                    <span>Teslim</span>
+                </div>
+            </div>
+            
+            <a href="market.html" class="btn-back-home">
+                ALIŞVERİŞE DEVAM ET <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Rastgele Sipariş Numarası
+            const randomNum = Math.floor(100000 + Math.random() * 900000);
+            const orderEl = document.getElementById('orderNumber');
+            if(orderEl) orderEl.innerText = '#ARG-' + randomNum;
+            
+            // Sepeti Temizle (Sipariş bittiği için)
+            localStorage.removeItem('arigCart');
+            if(window.updateCartUI) window.updateCartUI();
+        });
+    </script>
+
+    <div id="toast-container"></div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+    
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header-panel"><h3>Sepetim</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="cart-items-container" id="cartItemsContainer"><div class="empty-cart-msg"><i class="fa-solid fa-basket-shopping"></i><p>Sepetin boş.</p></div></div>
+        <div class="cart-footer-panel"><div class="cart-total-row"><span>Toplam:</span><strong id="cartTotalPrice">0.00₺</strong></div><button class="btn-checkout">SEPETİ ONAYLA</button></div>
+    </aside>
+
+    <nav class="app-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ana Sayfa</span></a>
+        <a href="market.html" class="nav-item"><i class="fa-solid fa-shop"></i><span>Market</span></a>
+        <div class="nav-center-wrapper"><a href="analiz.html" class="nav-center-btn"><i class="fa-solid fa-barcode"></i></a></div>
+        <a href="tarifler.html" class="nav-item"><i class="fa-solid fa-utensils"></i><span>Tarifler</span></a>
+        <a href="blog.html" class="nav-item"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+        <div class="mm-header">
+            <h3>Menü</h3>
+            <button id="closeMobileMenuBtn" class="mm-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <div class="mm-content">
+            <ul class="mm-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+                <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+                <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+                <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+                <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+                <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+            </ul>
+
+            <div class="mm-footer">
+                <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+                <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+            </div>
+        </div>
+    </aside>
+
+</body>
+</html>

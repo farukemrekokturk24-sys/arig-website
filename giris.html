@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Arıg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <style>
+        /* Logo için özel stil: Büyük ve Ortalı */
+        .logo-login {
+            display: flex;
+            justify-content: center; /* Yatay ortalama */
+            align-items: center;
+            margin-bottom: 30px; /* Alt boşluk */
+            width: 100%;
+        }
+        
+        .logo-login img {
+            width: 180px; /* Logo boyutu büyütüldü (Eskisi muhtemelen küçüktü) */
+            height: auto;
+            max-width: 100%;
+        }
+
+        /* Üst bar kalktığı için body padding'i sıfırlıyoruz */
+        body.login-body {
+            padding-top: 0;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <div class="login-wrapper">
+        <div class="login-container">
+            
+            <div class="login-image">
+                <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=1000&auto=format&fit=crop" alt="Arıg Mutfak">
+                
+                <div class="login-overlay">
+                    <h2>Hoş Geldin!</h2>
+                    <p>Glutensiz yaşam yolculuğuna kaldığın yerden devam et. Güvenilir lezzetler seni bekliyor.</p>
+                </div>
+            </div>
+
+            <div class="login-form-area">
+                <a href="index.html" class="logo-login">
+                    <img src="img/arig-logo.svg" alt="Arıg Logo">
+                </a>
+
+                <h3>Hesabına Giriş Yap</h3>
+                <p class="login-subtext">Devam etmek için lütfen bilgilerinizi giriniz.</p>
+
+                <form>
+                    <div class="input-group-login">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="E-posta Adresi" required>
+                    </div>
+
+                    <div class="input-group-login">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Şifre" required>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">GİRİŞ YAP</button>
+                </form>
+
+                <div class="signup-link">
+                    <p>Hesabın yok mu? <a href="kayit-ol.html">Hemen Kayıt Ol</a></p>
+                    <p style="margin-top: 10px;"><a href="index.html" style="color: #999; font-weight: 400; font-size: 12px;"><i class="fa-solid fa-arrow-left"></i> Ana Sayfaya Dön</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+        <div class="mm-header">
+            <h3>Menü</h3>
+            <button id="closeMobileMenuBtn" class="mm-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <div class="mm-content">
+            <ul class="mm-links">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+                <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+                <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+                <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+                <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+                <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+            </ul>
+
+            <div class="mm-footer">
+                <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+                <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

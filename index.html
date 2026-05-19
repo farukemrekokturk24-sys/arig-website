@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arıg | Glutensiz Yaşam Ekosistemi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <style>
+        #reader {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+        #reader video {
+            object-fit: cover !important;
+            border-radius: 12px;
+        }
+        #reader__dashboard_section_csr span {
+            color: #fff !important;
+        }
+        #reader button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo">Arıg.</div>
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div id="cookieBanner" class="cookie-banner-box">
+        <div class="cookie-inner">
+            <p>🍪 Deneyiminizi iyileştirmek için çerez kullanıyoruz. <a href="gizlilik.html">Detaylar</a></p>
+            <div class="cookie-buttons">
+                <button id="acceptCookie" class="btn-cookie-accept">Tamam</button>
+                <button id="closeCookie" class="btn-cookie-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </div>
+    
+
+   <header>
+    <div class="container header-grid">
+        
+        <nav class="nav-left desktop-only">
+            <ul>
+    <li><a href="index.html" class="nav-link active">Ana Sayfa</a></li>  <li><a href="market.html" class="nav-link">Market</a></li>
+    <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+</ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AKILLI İÇERİK ANALİZİ</span>
+                <h1>ÜRÜN İÇERİĞİNİ <br>ANINDA ANALİZ ET</h1>
+                <p class="hero-subtext">
+                  Paketli ürünlerdeki gluten riskini değerlendirin.<br>
+                  Bilinçli ve güvenli tercihler yapın.
+                </p>
+                
+                <div class="hero-search-wrapper">
+                    <div class="search-action-container">
+                        <div class="search-input-group">
+                            <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
+                            <input type="text" id="homeSearchInput" placeholder="Ürün adı, E-kod veya barkod gir" autocomplete="off">
+                            
+                            <button class="btn-barcode-icon" onclick="openBarcodeScanner()" title="Barkod Okut">
+    <i class="fa-solid fa-barcode"></i>
+</button>
+                        </div>
+                        <button class="btn-hero-analyze" onclick="goAnalyze()">
+                            ANALİZ ET
+                        </button>
+                    </div>
+                </div>
+
+                <div class="trust-indicators-row">
+                    <div class="trust-item">
+                        <div class="t-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="t-text">5.000+ Ürün Verisi</span>
+                    </div>
+                    <div class="trust-item">
+                        <div class="t-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="t-text">Açık Kaynak Veri</span>
+                    </div>
+                    <div class="trust-item">
+                        <div class="t-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <span class="t-text">Hızlı Sonuç</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>NASIL ÇALIŞIR?</h2>
+                <p>Güvenli gıda analizi için 3 basit adım.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-barcode"></i></div>
+                    <h3>1. Ürünü Arat</h3>
+                    <p>Barkod okut veya ürün adını yaz. Markette ya da evde kullanabilirsin.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>2. İçerik Taraması</h3>
+                    <p>Arıg, içerik listesini tarar ve gluten kaynağı olabilecek bileşenleri işaretler.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>3. Bilinçli Tercih</h3>
+                    <p>Risk değerlendirmesine göre kararını ver. Her zaman ürün etiketini de kontrol et.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pro-demo-section">
+        <div class="container">
+            <div class="pro-grid-wrapper">
+                <div class="pro-content-col">
+                    <div class="badge-pill">🛡️ ŞEFFAF İÇERİK ANALİZİ</div>
+                    <h2 class="pro-headline">
+                        Ürün içeriklerini anlaşılır hale getiriyoruz.
+                    </h2>
+                    <p class="pro-subhead">
+    Karmaşık etiketlerle uğraşmayın.<br> Arıg analiz eder, siz bilinçli seçin.
+</p>
+                    <div class="pro-features">
+                        <div class="pf-item">
+                            <div class="pf-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                            <div class="pf-text">
+                                <strong>Risk Değerlendirmesi</strong>
+                                <small>İçerik bazlı risk puanıyla hızlı karar verin.</small>
+                            </div>
+                        </div>
+                        <div class="pf-item">
+                            <div class="pf-icon"><i class="fa-solid fa-microscope"></i></div>
+                            <div class="pf-text">
+                                <strong>İçerik Taraması</strong>
+                                <small>Katkı maddelerini ve olası riskleri inceleyin.</small>
+                            </div>
+                        </div>
+                        <div class="pf-item">
+                            <div class="pf-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="pf-text">
+                                <strong>Çapraz Bulaş Bilgisi</strong>
+                                <small>Üretim hattı uyarılarını görün.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cta-wrapper">
+                        <button class="btn-pro-primary" onclick="window.location.href='analiz.html'">
+                            Hemen Analiz Et <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <div class="cta-micro-copy">Ücretsiz • Kayıt gerektirmez</div>
+                    </div>
+                </div>
+
+                <div class="pro-visual-col">
+    <div class="medical-ui-card left-aligned">
+        <div class="card-image-wrapper">
+            <img src="img/pronot-index.png" alt="Eti Pronot" class="demo-product-img" style="width: 100%; max-width: 320px; filter: none; opacity: 1;">
+        </div>
+        <div class="mui-product-info">
+            <span class="mui-badge safe"><i class="fa-solid fa-check"></i> DÜŞÜK RİSK</span>
+            <h4>Eti Pronot Kakaolu Kurabiye</h4>
+            <ul class="demo-check-list">
+                <li><i class="fa-solid fa-circle-check"></i> Glutensiz Sertifikalı</li>
+                <li><i class="fa-solid fa-circle-check"></i> Çapraz Bulaş Bilgisi Yok</li>
+                <li><i class="fa-solid fa-circle-check"></i> Alerjen Uyarısı Temiz</li>
+            </ul>
+        </div>
+    </div>
+    <div class="bg-blob-right"></div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ARIG BLOG</h2>
+                <p>Glutensiz yaşam rehberiniz.</p>
+            </div>
+            <div class="blog-carousel-wrapper">
+                <button class="c-arrow prev" id="blogPrevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="homeBlogTrack"></div>
+                </div>
+                <button class="c-arrow next" id="blogNextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+    
+    <script src="js/analytics.js"></script> 
+    <script src="js/script.js"></script>
+    
+    <div id="toast-container"></div>
+    <div id="cartOverlay" class="cart-overlay"></div>
+    
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header-panel"><h3>Sepetim</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="cart-items-container" id="cartItemsContainer"><div class="empty-cart-msg"><i class="fa-solid fa-basket-shopping"></i><p>Sepetin boş.</p></div></div>
+        <div class="cart-footer-panel"><div class="cart-total-row"><span>Toplam:</span><strong id="cartTotalPrice">0.00₺</strong></div><button class="btn-checkout">SEPETİ ONAYLA</button></div>
+    </aside>
+
+    <nav class="app-bottom-nav">
+        <a href="index.html" class="nav-item" id="navHome"><i class="fa-solid fa-house"></i><span>Ana Sayfa</span></a>
+        <a href="market.html" class="nav-item" id="navMarket"><i class="fa-solid fa-shop"></i><span>Market</span></a>
+        <div class="nav-center-wrapper"><a href="analiz.html" class="nav-center-btn" id="navAnaliz"><i class="fa-solid fa-barcode"></i></a></div>
+        <a href="tarifler.html" class="nav-item" id="navRecipes"><i class="fa-solid fa-utensils"></i><span>Tarifler</span></a>
+        <a href="blog.html" class="nav-item" id="navProfile"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+
+<div id="resultState" class="result-popup-overlay">
+    <div class="result-popup-content">
+        <div class="popup-card">
+            
+            <button class="btn-popup-close-icon" onclick="closeResult()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="decisionBand" class="decision-band">
+                <div class="db-icon"><i id="dbIcon" class="fa-solid fa-check"></i></div>
+                <div class="db-text">
+                    <h2 id="dbTitle">ANALİZ EDİLİYOR...</h2>
+                    <p id="dbReason">Lütfen bekleyin.</p>
+                </div>
+            </div>
+
+            <div class="product-identity-section">
+                <div class="pi-left">
+                    <img id="resImg" src="" alt="Ürün">
+                </div>
+                <div class="pi-right">
+                    <span id="resBrand" class="pi-brand">Marka</span>
+                    <h3 id="resName" class="pi-name">Ürün Adı</h3>
+                    
+                    <div class="score-display-box">
+                        <div class="score-main">
+                            <span id="trustScoreVal" class="s-val">--</span>
+                            <span class="s-max">/ 100</span>
+                            <span id="scoreLabel" class="s-label">--</span>
+                        </div>
+                        <ul id="scoreFactors" class="score-factors-list">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dc-tabs">
+                <div class="tab-nav-simple">
+                    <button class="t-btn active" onclick="openTab(event, 'riskTab')">Sonuç & Risk</button>
+                    <button class="t-btn" onclick="openTab(event, 'ingTab')">İçindekiler</button>
+                    <button class="t-btn secondary-tab" onclick="openTab(event, 'nutriTab')">Besin Değeri</button>
+                </div>
+
+                <div id="riskTab" class="a-tab-content active">
+                    <div class="risk-distribution-grid">
+                        <div class="rd-item">
+                            <span class="rd-label">İçerik Analizi</span>
+                            <span id="statusContent" class="rd-tag safe">Temiz</span>
+                        </div>
+                        <div class="rd-item">
+                            <span class="rd-label">Üretici Beyanı</span>
+                            <span id="statusLabel" class="rd-tag unknown">Belirsiz</span>
+                        </div>
+                        <div class="rd-item has-tooltip">
+                            <span class="rd-label">Çapraz Bulaş <i class="fa-solid fa-circle-info"></i></span>
+                            <div class="custom-tooltip">Aynı üretim hattı veya eser miktar ihtimali.</div>
+                            <span id="statusTrace" class="rd-tag risk">Riskli</span>
+                        </div>
+                        <div class="rd-item">
+                            <span class="rd-label">Veri Güncelliği</span>
+                            <span class="rd-tag safe">Yeni</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ingTab" class="a-tab-content">
+                    <div class="ing-filters">
+                        <span class="if-label">Filtrele:</span>
+                        <button class="if-btn" onclick="filterIngredients('gluten')">Gluten İpuçları</button>
+                        <button class="if-btn" onclick="filterIngredients('ecode')">E-kod Riskleri</button>
+                        <button class="if-btn" onclick="filterIngredients('allergen')">Alerjenler</button>
+                        <button class="if-btn active" onclick="filterIngredients('all')">Tümü</button>
+                    </div>
+                    <div id="ingredientListDisplay" class="analyzed-text"></div>
+                </div>
+
+                <div id="nutriTab" class="a-tab-content">
+                    <div class="nutri-grid"></div>
+                </div>
+            </div>
+
+            <div class="popup-footer-actions-v2">
+                <button class="btn-action-primary" id="btnSaveList">
+                    <i class="fa-regular fa-bookmark"></i> Güvenli Listeme Ekle
+                </button>
+                <button class="btn-action-secondary" id="btnFindMarket" style="display:none;">
+                    <i class="fa-solid fa-shop"></i> ARIG Market'te Bul
+                </button>
+            </div>
+            
+            <div class="trust-info-footer">
+                <span><i class="fa-solid fa-database"></i> Kaynak: <strong id="dataSource">Otomatik Analiz</strong></span>
+                <span><i class="fa-regular fa-clock"></i> Güncelleme: <strong>Bugün</strong></span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="barcodeModal" class="barcode-overlay">
+    <div class="barcode-card">
+        <div class="barcode-header">
+            <h3>Barkodu Okutun</h3>
+            <button onclick="closeBarcodeScanner()" class="btn-close-scanner"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="reader" style="width: 100%;"></div>
+        <p class="scanner-tip">Barkodu karenin içine getirin.</p>
+    </div>
+</div>
+
+</body>
+</html>

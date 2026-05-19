@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifler | Arıg - Glutensiz Mutfak</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo">Arıg.</div>
+        <div class="loader-spinner"></div>
+    </div>
+
+   <header>
+    <div class="container header-grid">
+        
+        <nav class="nav-left desktop-only">
+            <ul>
+                <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="market.html" class="nav-link">Market</a></li>
+                <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="tarifler.html" class="nav-link active">Tarifler</a></li> <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+    </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="recipe-hero-compact">
+        <div class="container">
+            <span class="hero-sub">ARIG MUTFAK</span>
+            <h1>GLUTENSİZ LEZZET SANATI</h1>
+            
+            <div class="recipe-search-container">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="recipeSearchInput" placeholder="Tarif, malzeme veya kategori ara...">
+                    <button id="clearSearchBtn" class="clear-icon" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky-filter-wrapper">
+        <div class="container">
+            <div class="filter-bar">
+                
+                <div class="filter-chips-area">
+                    <button class="chip active" data-val="all">Tümü</button>
+                    <button class="chip" data-val="kahvalti">Kahvaltı</button>
+                    <button class="chip" data-val="anayemek">Ana Yemek</button>
+                    <button class="chip" data-val="tatli">Tatlı</button>
+                    <button class="chip" data-val="atistirmalik">Atıştırmalık</button>
+                </div>
+
+                <div class="filter-controls-area">
+                    <div class="custom-select-group">
+                        <select id="diffFilter" class="filter-select">
+                            <option value="all">Zorluk</option>
+                            <option value="easy">Kolay</option>
+                            <option value="medium">Orta</option>
+                            <option value="hard">Zor</option>
+                        </select>
+                    </div>
+
+                    <div class="custom-select-group">
+                        <select id="timeFilter" class="filter-select">
+                            <option value="all">Süre</option>
+                            <option value="short">0-15 dk</option>
+                            <option value="medium">15-30 dk</option>
+                            <option value="long">30+ dk</option>
+                        </select>
+                    </div>
+
+                    <div class="v-divider"></div>
+
+                    <div class="sort-group">
+                        <span class="sort-label">Sırala:</span>
+                        <select id="sortRecipe" class="sort-select">
+                            <option value="newest">En Yeni</option>
+                            <option value="popular">En Popüler</option>
+                            <option value="time_asc">En Hızlı</option>
+                            <option value="cal_asc">Düşük Kalori</option>
+                        </select>
+                    </div>
+                    
+                    <button id="resetAllFilters" class="reset-link">Filtreleri Temizle</button>
+                </div>
+
+            </div>
+            
+            <div class="results-meta">
+                <span id="resultCount">Tüm tarifler listeleniyor</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="recipe-content">
+        <div class="container">
+            
+            <div class="recipe-grid-pro" id="recipeGrid"></div> 
+            <div id="emptyState" class="empty-state-pro" style="display: none;">
+                <div class="es-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>Aradığınız kriterlere uygun tarif bulunamadı.</h3>
+                <p>Filtreleri değiştirerek veya aramayı temizleyerek tekrar deneyin.</p>
+                <button id="btnEmptyReset" class="btn-reset-pro">Filtreleri Sıfırla</button>
+            </div>
+
+            <div class="load-more-container" id="loadMoreContainer">
+                <button id="btnLoadMore" class="btn-load-pro">
+                    <span class="txt">Daha Fazla Tarif Yükle</span>
+                    <span class="loader"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header-panel"><h3>Sepetim (<span id="cartTotalCount">0</span>)</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="cart-items-container" id="cartItemsContainer"><div class="empty-cart-msg"><i class="fa-solid fa-basket-shopping"></i><p>Sepetin boş.</p></div></div>
+        <div class="cart-footer-panel"><div class="cart-total-row"><span>Toplam:</span><strong id="cartTotalPrice">0.00₺</strong></div><button class="btn-checkout">SEPETİ ONAYLA</button></div>
+    </aside>
+
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ev</span></a>
+        <a href="market.html" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i><span>Market</span></a>
+        <div class="nav-item center" onclick="toggleCart()">
+            <div class="nav-cart-btn"><i class="fa-solid fa-basket-shopping"></i></div>
+        </div>
+        <a href="tarifler.html" class="nav-item active-nav"><i class="fa-solid fa-utensils"></i><span>Tarif</span></a>
+        <a href="profil.html" class="nav-item"><i class="fa-regular fa-user"></i><span>Profil</span></a>
+    </div>
+
+    <script src="js/recipes.js"></script>
+
+<script src="js/script.js"></script>
+
+<div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+
+</body>
+</html>

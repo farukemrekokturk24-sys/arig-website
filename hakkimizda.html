@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda | Arıg - Saf ve Temiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+   <header>
+    <div class="container header-grid">
+
+        <nav class="nav-left desktop-only">
+            <ul>
+                <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="market.html" class="nav-link">Market</a></li>
+                <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="about-hero">
+        <div class="container">
+            <span class="sub-head">BİZİM HİKAYEMİZ</span>
+            <h1>"ARIG" ESKİ TÜRKÇEDE <br><em>SAF, TEMİZ VE ARI</em> DEMEKTİR.</h1>
+            <p>Çölyak hastaları ve glutensiz beslenenler için güvenilir bilgi, analiz ve ürün erişimi sunan bir ekosistem inşa ediyoruz.</p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="container">
+            <div class="about-split">
+                <div class="about-left">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1000&auto=format&fit=crop" alt="Arıg Mutfak">
+                </div>
+                <div class="about-right">
+                    <h3>NEDEN BURADAYIZ?</h3>
+                    <p>Market raflarında "Acaba içinde gluten var mı?" diye düşünmenin stresini biliyoruz. Etiket okuma korkusuna son vermek için yola çıktık.</p>
+
+                    <ul class="about-list">
+                        <li><i class="fa-solid fa-check"></i> Çapraz Bulaş Risk Analizi</li>
+                        <li><i class="fa-solid fa-check"></i> Şeffaf İçerik Taraması</li>
+                        <li><i class="fa-solid fa-check"></i> Akıllı Barkod Teknolojisi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="number">5.000+</span>
+                    <span class="label">Ürün Analizi</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">500+</span>
+                    <span class="label">Onaylı Ürün</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">3</span>
+                    <span class="label">Veri Kaynağı</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">81</span>
+                    <span class="label">İle Kargo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="founder-section">
+        <div class="container founder-wrapper">
+            <div class="founder-quote">
+                <i class="fa-solid fa-quote-left"></i>
+                <h2>"Glutensiz beslenmek bir kısıtlama değil, bilinçli bir tercih. Biz bu yolculukta güvenilir yol arkadaşınızız."</h2>
+                <div class="founder-info">
+                    <strong>Faruk Emre Köktürk</strong>
+                    <span>Kurucu & Tasarımcı</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header-panel">
+            <h3>Sepetim (<span id="cartTotalCount">0</span>)</h3>
+            <button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <div class="empty-cart-msg">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Sepetin şu an boş.</p>
+            </div>
+        </div>
+        <div class="cart-footer-panel">
+            <div class="cart-total-row">
+                <span>Toplam Tutar:</span>
+                <strong id="cartTotalPrice">0.00₺</strong>
+            </div>
+            <button class="btn-checkout">SEPETİ ONAYLA</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <nav class="app-bottom-nav">
+        <a href="index.html" class="nav-item" id="navHome"><i class="fa-solid fa-house"></i><span>Ana Sayfa</span></a>
+        <a href="market.html" class="nav-item" id="navMarket"><i class="fa-solid fa-shop"></i><span>Market</span></a>
+        <div class="nav-center-wrapper"><a href="analiz.html" class="nav-center-btn" id="navAnaliz"><i class="fa-solid fa-barcode"></i></a></div>
+        <a href="tarifler.html" class="nav-item" id="navRecipes"><i class="fa-solid fa-utensils"></i><span>Tarifler</span></a>
+        <a href="blog.html" class="nav-item" id="navProfile"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+<div id="toast-container"></div>
+</body>
+</html>

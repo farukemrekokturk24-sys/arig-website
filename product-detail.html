@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı | Arıg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+<header>
+    <div class="container header-grid">
+        
+        <nav class="nav-left desktop-only">
+            <ul>
+                <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="market.html" class="nav-link">Market</a></li>
+                <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="product-detail-section">
+        <div class="container detail-container">
+            
+            <div class="detail-gallery">
+                <div class="main-image-box">
+                    <span class="trust-badge safe detail-badge"><i class="fa-solid fa-shield-check"></i> <span id="detailRiskBadge">DÜŞÜK RİSK</span></span>
+                    <img id="detailImg" src="" alt="Ürün Resmi">
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div class="breadcrumb-nav">
+                    <a href="index.html">Anasayfa</a> <span class="sep">/</span> 
+                    <a href="market.html">Market</a> <span class="sep">/</span> 
+                    <span class="current" id="detailBreadcrumb">...</span>
+                </div>
+
+                <h1 id="detailTitle">Ürün Yükleniyor...</h1>
+                
+                <div class="trust-line-row">
+                    <div class="tl-item"><i class="fa-solid fa-file-contract"></i> ARIG Protokolü ile değerlendirildi</div>
+                    <div class="tl-item"><i class="fa-solid fa-flask"></i> Test verisi mevcut</div>
+                </div>
+
+                <div class="price-logistics-wrapper">
+                    <div class="price-area">
+                        <span class="current-price" id="detailPrice">0.00₺</span>
+                        <span class="unit-tag" id="detailUnit">...</span>
+                    </div>
+                    <div class="logistics-info">
+                        <span><i class="fa-solid fa-truck-fast"></i> Kargo: 1–3 İş Günü</span>
+                        <span class="dot">•</span>
+                        <span><i class="fa-solid fa-box-open"></i> İade: 14 Gün</span>
+                    </div>
+                </div>
+
+                <p class="short-desc" id="detailDesc">...</p>
+
+                <div class="action-area-large">
+                    <div class="qty-selector-large">
+                        <button onclick="changeDetailQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                        <input type="text" id="detailQty" value="1" readonly>
+                        <button onclick="changeDetailQty(1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="btn-add-large-primary" id="btnAddToBasket" onclick="addProductFromDetail()">
+                        SEPETE EKLE
+                    </button>
+                </div>
+
+                <div class="accordion-wrapper">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span><i class="fa-solid fa-list"></i> İçindekiler</span>
+                            <i class="fa-solid fa-chevron-down arrow"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p id="detailIngredients">...</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span><i class="fa-solid fa-chart-pie"></i> Besin Değerleri (100g)</span>
+                            <i class="fa-solid fa-chevron-down arrow"></i>
+                        </button>
+                        <div class="accordion-content" id="detailNutrition">
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header-panel"><h3>Sepetim</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="cartItemsContainer" class="cart-items-container"></div>
+        <div class="cart-footer-panel">
+            <div class="cart-total-row"><span>Toplam:</span><span id="cartTotalPrice">0.00₺</span></div>
+            <button class="btn-checkout">Sepeti Onayla</button>
+        </div>
+    </aside>
+
+   <script src="js/script.js"></script>
+    <script>
+        // Ürün Detay Sayfası Mantığı
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. URL'den ID'yi al (örn: ?id=5)
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get('id'));
+
+            // 2. Ürünü Bulma (script.js içindeki veritabanından)
+            let product = null;
+
+            // allProductsDB dizisi script.js dosyasından gelmeli.
+            if (typeof allProductsDB !== 'undefined') {
+                product = allProductsDB.find(p => p.id === productId);
+            } else {
+                console.error("Veritabanı (allProductsDB) bulunamadı. script.js dosyasını kontrol edin.");
+            }
+
+            // 3. İçeriği Doldurma
+            if (product) {
+                // Başlıklar
+                document.title = product.name + " | Arıg";
+                document.getElementById('detailTitle').innerText = product.name;
+                document.getElementById('detailBreadcrumb').innerText = product.name;
+                
+                // Fiyat ve Birim
+                document.getElementById('detailPrice').innerText = product.price.toFixed(2) + "₺";
+                document.getElementById('detailUnit').innerText = product.unit;
+                
+                // Açıklama ve İçerik
+                document.getElementById('detailDesc').innerText = product.desc;
+                document.getElementById('detailIngredients').innerText = product.ingredients;
+                
+                // Görsel
+                const imgEl = document.getElementById('detailImg');
+                imgEl.src = product.img;
+                imgEl.onerror = function() { this.src = 'https://placehold.co/400x400?text=Resim+Yok'; };
+
+                // Risk Rozeti Ayarı
+                const riskBadge = document.querySelector('.detail-badge');
+                const riskText = document.getElementById('detailRiskBadge');
+                
+                // Varsayılan sınıfları temizle
+                riskBadge.className = 'trust-badge detail-badge';
+
+                if(product.risk === 'dusuk') {
+                    riskBadge.classList.add('safe');
+                    riskText.innerHTML = '<i class="fa-solid fa-shield-check"></i> DÜŞÜK RİSK';
+                } else if(product.risk === 'orta') {
+                    riskBadge.classList.add('mid'); // CSS'te .mid için turuncu stil olmalı
+                    riskBadge.style.backgroundColor = "#FFF3E0";
+                    riskBadge.style.color = "#E65100";
+                    riskBadge.style.border = "1px solid #FFE0B2";
+                    riskText.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ORTA RİSK';
+                }
+
+                // Besin Değerleri Tablosu
+                const nutriArea = document.getElementById('detailNutrition');
+                if(product.nutritionHTML) {
+                    nutriArea.innerHTML = product.nutritionHTML;
+                } else {
+                    nutriArea.innerHTML = "<p style='padding:15px; color:#999;'>Besin değeri verisi bulunamadı.</p>";
+                }
+
+                // Sepet işlemleri için ürünü hafızaya al
+                window.currentProduct = product;
+
+            } else {
+                // Ürün Bulunamadı Ekranı
+                document.querySelector('.detail-container').innerHTML = `
+                    <div style='text-align:center; padding:100px 20px;'>
+                        <i class="fa-solid fa-circle-exclamation" style="font-size:50px; color:#ddd; margin-bottom:20px;"></i>
+                        <h2 style="color:#4A3B32;">Ürün Bulunamadı</h2>
+                        <p style="color:#888; margin-bottom:30px;">Aradığınız ürün yayından kaldırılmış veya bağlantı hatalı olabilir.</p>
+                        <a href='market.html' class='btn-add-large-primary' style='display:inline-block; width:auto; padding: 12px 30px; text-decoration:none;'>Markete Dön</a>
+                    </div>
+                `;
+            }
+        });
+
+        // Sepete Ekleme Fonksiyonu
+        function addProductFromDetail() {
+            if (window.currentProduct) {
+                const qtyInput = document.getElementById('detailQty');
+                const qty = parseInt(qtyInput.value);
+
+                if(typeof addToCart === 'function'){
+                    // script.js içindeki ana sepete ekleme fonksiyonunu kullan
+                    // Miktar kadar döngü kurmak yerine tek seferde miktar bilgisiyle gönderiyoruz
+                    // (Not: script.js'deki addToCart fonksiyonun miktar desteği yoksa döngüye çevirebiliriz)
+                    
+                    // Şimdilik güvenli yöntem: Döngü ile ekle (Script.js yapısına uyum için)
+                    for(let i=0; i<qty; i++){
+                         addToCart({
+                            name: window.currentProduct.name,
+                            price: window.currentProduct.price,
+                            image: window.currentProduct.img
+                        });
+                    }
+                } else {
+                    alert("Sepet fonksiyonu yüklenemedi.");
+                }
+            }
+        }
+
+        // Miktar Değiştirme Butonları
+        function changeDetailQty(change) {
+            const input = document.getElementById('detailQty');
+            let val = parseInt(input.value) + change;
+            if(val < 1) val = 1;
+            input.value = val;
+        }
+        
+        if(typeof initAccordion === 'function') {
+        initAccordion();
+    }
+
+    </script>
+    </script>
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+
+</body>
+</html>

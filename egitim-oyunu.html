@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gluten Dedektifi Simülasyonu | Arıg x Eti</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#F5EFE6', brandDark: '#4A3B32', brandGold: '#D4A373',
+                        brandRed: '#E30613', brandGreen: '#728c59', brandGray: '#7D6B61',
+                        brandOrange: '#FF8C00'
+                    },
+                    fontFamily: { 
+                        sans: ['Poppins', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'] 
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'progress-shrink': 'progressShrink 10s linear forwards',
+                        'flame-flicker': 'flameFlicker 1.5s ease-in-out infinite alternate',
+                        'slide-up-fade': 'slideUpFade 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'scale-bounce': 'scaleBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards'
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8) translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        },
+                        progressShrink: {
+                            '0%': { width: '100%' },
+                            '100%': { width: '0%' }
+                        },
+                        flameFlicker: {
+                            '0%': { transform: 'scale(1) rotate(-2deg)' },
+                            '50%': { transform: 'scale(1.1) rotate(2deg)' },
+                            '100%': { transform: 'scale(1) rotate(-2deg)' }
+                        },
+                        slideUpFade: {
+                            '0%': { opacity: '0', transform: 'translateY(50px) scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
+                        },
+                        scaleBounce: {
+                            '0%': { transform: 'scale(0)' },
+                            '50%': { transform: 'scale(1.2)' },
+                            '100%': { transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* DEDEKTİF İMLECİ */
+        * { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512"><path fill="%234A3B32" stroke="%23D4A373" stroke-width="20" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>') 12 12, auto !important; }
+
+        body { background-color: #F5EFE6; color: #4A3B32; margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F5EFE6; }
+        ::-webkit-scrollbar-thumb { background: #D4A373; border-radius: 10px; }
+        
+        .glass-overlay { background: rgba(74, 59, 50, 0.85); backdrop-filter: blur(8px); }
+        
+        .game-btn { transition: all 0.15s ease; border-bottom-width: 4px; position: relative;}
+        .game-btn:active { transform: translateY(2px); border-bottom-width: 2px; margin-top: 2px; }
+        
+        .product-card { transition: all 0.2s ease; border: 2px solid #eaddc7; }
+        .product-card:hover { transform: translateY(-4px) scale(1.02); border-color: #D4A373; box-shadow: 0 10px 20px rgba(74, 59, 50, 0.08); z-index: 20; position:relative;}
+        
+        .realistic-label { background-color: #fdfaf0; border: 3px solid #1a1a1a; box-shadow: 6px 6px 0px 0px #1a1a1a; border-radius: 6px; transform: rotate(-1deg); position: relative; }
+        .realistic-label::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 60px; height: 18px; background: rgba(255,255,255,0.9); border: 2px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 2px; opacity: 0.8; }
+
+        /* CAROUSEL ANİMASYONLARI */
+        .perspective-1000 { perspective: 1000px; }
+        
+        .carousel-item {
+            position: absolute; top: 0; left: 0; right: 0; margin: 0 auto;
+            width: 100%; max-width: 300px; height: 370px;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .pos-center { transform: translateX(0) scale(1); opacity: 1; z-index: 30; filter: blur(0); border-width: 4px;}
+            .pos-right  { transform: translateX(85%) scale(0.8); opacity: 0.4; z-index: 10; filter: blur(3px); cursor: pointer; border-width: 4px;}
+            .pos-left   { transform: translateX(-85%) scale(0.8); opacity: 0.4; z-index: 10; filter: blur(3px); cursor: pointer; border-width: 4px;}
+            .pos-hidden { transform: scale(0.5); opacity: 0; z-index: 0; pointer-events: none; }
+        }
+        @media (max-width: 767px) {
+            .pos-center { transform: translateX(0) scale(1); opacity: 1; z-index: 30; filter: blur(0); border-width: 4px;}
+            .pos-right  { transform: translateX(65%) scale(0.75); opacity: 0.3; z-index: 10; filter: blur(4px); cursor: pointer; border-width: 4px;}
+            .pos-left   { transform: translateX(-65%) scale(0.75); opacity: 0.3; z-index: 10; filter: blur(4px); cursor: pointer; border-width: 4px;}
+            .pos-hidden { transform: scale(0.5); opacity: 0; z-index: 0; pointer-events: none; }
+            .carousel-item { max-width: 260px; height: 340px; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.3s ease-out forwards; }
+        
+        /* Alev Efekti İçin Özel Stil */
+        .streak-fire-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .streak-flame {
+            color: #FF8C00;
+            text-shadow: 0 0 20px #FF4500, 0 0 40px #FFD700;
+            filter: drop-shadow(0 10px 10px rgba(255, 69, 0, 0.5));
+        }
+
+        .streak-text {
+            background: linear-gradient(to bottom, #FFD700, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+    </style>
+</head>
+<body class="text-sm md:text-base">
+
+    <div id="app-root"></div>
+
+    <script>
+        const LEVELS_DATA = [
+            {
+                id: 1, title: "Temel Gıdalar", desc: "Günlük hayatta en çok tükettiğimiz ürünlerin gizli etiketlerini analiz et.", icon: "fa-basket-shopping",
+                cards: [
+                    { id: "1_1", name: "Geleneksel Ekmek", imgSrc: "img/ekmek.svg", status: "unsafe", ingredient: "Buğday unu, su, maya, tuz", prod: "Standart fırın üretimi", edu: "Buğday doğrudan gluten içerir. Çölyaklılar için en büyük tehlikedir." },
+                    { id: "1_2", name: "Pilav", icon: "fa-bowl-rice", imgSrc: "img/pilav.svg", status: "safe", ingredient: "Baldo Pirinç", prod: "Doğal Tarım", edu: "Pirinç doğası gereği tamamen glutensizdir. Saf haliyle çok güvenlidir." },
+                    { id: "1_3", name: "Makarna", imgSrc: "img/makarna.svg", status: "unsafe", ingredient: "Durum buğdayı irmiği, su", prod: "Endüstriyel hat", edu: "Makarna buğdaydan yapılır, glutensiz diyetin kesinlikle dışındadır." },
+                    { id: "1_4", name: "Taze Mısır", imgSrc: "img/misir.svg", status: "safe", ingredient: "Doğal mısır koçanı", prod: "Tarla mahsülü", edu: "Mısır güvenli bir karbonhidrattır, gluten içermez." },
+                    { id: "1_5", name: "Pronot Sade Kraker", imgSrc: "img/kurabiye.png", status: "safe", ingredient: "Mısır nişastası, patates nişastası, bitkisel yağ, tuz", prod: "İzole glutensiz fabrika", edu: "Eti Pronot serisi ürünler tamamen izole edilmiş tesislerde çapraz bulaşma riski olmadan üretilir. %100 güvenlidir." },
+                    { id: "1_6", name: "Bulgur", icon: "fa-seedling", imgSrc: "img/bulgur.png", status: "safe", ingredient: "Kabuksuz Bulgur (Siyez)", prod: "Özel öğütme", edu: "Karabuğday (greçka) ve siyez bulguru gibi bazı türler doğal olarak glutensizdir ancak etiket onayı şarttır." },
+                    { id: "1_7", name: "Hazır Mantı", icon: "fa-utensils", imgSrc: "img/manti.png", status: "unsafe", ingredient: "Buğday unu, kıyma, soğan, baharat", prod: "Endüstriyel dondurulmuş gıda", edu: "Mantı hamuru buğday unundan yapılır. Ev yapımı glutensiz unla yapılmadıkça tüketilmemelidir." },
+                    { id: "1_8", name: "Kırmızı Mercimek", icon: "fa-bowl-food", imgSrc: "img/mercimek.png", status: "safe", ingredient: "Kırmızı Mercimek", prod: "Doğal tarım ürünü", edu: "Mercimek doğası gereği tamamen glutensizdir. Baklagiller ailesinden olan mercimek, güvenli bir protein ve karbonhidrat kaynağıdır." }
+                ]
+            },
+            {
+                id: 2, title: "Gizli Tehlikeler", desc: "Glutensiz sanılan ama üretim bandında veya sosunda gluten saklayan ürünler.", icon: "fa-user-secret",
+                cards: [
+                    { id: "2_1", name: "Soya Sosu", imgSrc: "img/soya.png", status: "unsafe", ingredient: "Su, soya fasulyesi, buğday, tuz", prod: "Geleneksel fermantasyon", edu: "Soya sosunun fermantasyonunda buğday kullanılır! Yerine 'Tamari' tercih edilmeli." },
+                    { id: "2_2", name: "Hazır Domates Çorbası", imgSrc: "img/domates-corba.png", status: "risky", ingredient: "Domates tozu, kıvam artırıcı, aroma", prod: "Belirtilmemiş un kullanımı riski", edu: "Kıvam artırıcı olarak ucuz olduğu için 'buğday unu' sıkça kullanılır. Etikette glutensiz yazmıyorsa risklidir." },
+                    { id: "2_3", name: "İşlenmiş Sosis", imgSrc: "img/salam.png", status: "risky", ingredient: "Dana eti, baharat, dolgu maddesi", prod: "Ortak tesis üretimi", edu: "Sosis ve köftelerde hacim artırmak için galeta unu (buğday) kullanılabilir." },
+                    { id: "2_4", name: "Mısır Gevreği", imgSrc: "img/gevrek.png", status: "unsafe", ingredient: "Mısır, malt ekstraktı, şeker", prod: "Endüstriyel hat", edu: "Mısır masumdur ama gevreklerde kullanılan 'malt ekstraktı' arpadan üretilir ve gluten barındırır!" },
+                    { id: "2_5", name: "Pronot Kakaolu Kurabiye", imgSrc: "img/pronot-kakao.png", status: "safe", ingredient: "Mısır nişastası, kakao, şeker, bitkisel yağ", prod: "İzole glutensiz fabrika", edu: "Piyasadaki birçok kurabiyenin aksine Eti Pronot ürünlerinde gizli gluten veya bulaş riski yoktur." },
+                    { id: "2_6", name: "Aromalı Yoğurt", icon: "fa-ice-cream", imgSrc: "", status: "risky", ingredient: "Pastörize inek sütü, meyve preparatı, modifiye nişasta", prod: "Süt ürünleri tesisi", edu: "Aromalı ve meyveli yoğurtlarda kullanılan 'modifiye nişasta' buğday kaynaklı olabilir. İçeriği sorgulanmalıdır." },
+                    { id: "2_7", name: "Hazır Salata Sosu", icon: "fa-bottle-droplet", imgSrc: "", status: "risky", ingredient: "Bitkisel yağ, sirke, baharat, kıvam artırıcı", prod: "Sos üretim hattı", edu: "Salata soslarında kıvam vermek ve malzemelerin ayrışmasını önlemek için gluten içeren bağlayıcılar kullanılabilir." },
+                    { id: "2_8", name: "Kavrulmuş Kuruyemiş", icon: "fa-bowl-rice", imgSrc: "", status: "risky", ingredient: "Fıstık, badem, tuz", prod: "Ortak kavurma fırını", edu: "Kuruyemişler doğasında glutensizdir ancak leblebi, soslu fıstık gibi buğday/un içeren ürünlerle aynı hatta kavrulduklarında riskli hale gelirler." }
+                ]
+            },
+            {
+                id: 3, title: "Çapraz Bulaşma", desc: "Ürün temiz olsa bile fabrika hatlarında, tarlada veya mutfakta bulaşan gluten riskleri.", icon: "fa-triangle-exclamation",
+                cards: [
+                    { id: "3_1", name: "Restoran Patatesi", imgSrc: "img/patates.png", status: "risky", ingredient: "Patates, sıvı yağ", prod: "Pane harçlı tavuklarla ortak fritöz", edu: "Patates glutensizdir ama aynı yağda unlu tavuk kızartıldıysa yağ üzerinden çapraz bulaşma olur." },
+                    { id: "3_2", name: "Yulaf Ezmesi", imgSrc: "img/yulaf.png", status: "risky", ingredient: "Doğal yulaf", prod: "Buğday ile aynı hatta öğütülmüştür", edu: "Yulaf doğasında glutensizdir ama tarlada ve değirmende buğdayla karışma ihtimali çok yüksektir. 'Glutensiz Sertifikası' şarttır." },
+                    { id: "3_3", name: "Karabuğday (Greçka)", imgSrc: "img/karabugday2.png", status: "risky", ingredient: "Karabuğday tohumu", prod: "Ortak tahıl işleme tesisi", edu: "İsmindeki 'buğday' kelimesine aldanmayın, glutensizdir. Ancak aynı fabrikada paketlendiği için bulaş riski taşır." },
+                    { id: "3_4", name: "Eti Pronot Kuruyemişli Tahıl Bar", imgSrc: "img/yemis.png", status: "safe", ingredient: "Mısır nişastası, pirinç unu, limon suyu", prod: "Tamamen izole glutensiz fabrika", edu: "Eti Pronot kekleri, diğer unlu mamullerden tamamen ayrı binalarda ve hatlarda çapraz bulaşma riski sıfırlanarak üretilir." },
+                    { id: "3_5", name: "Açık Satılan Baharat", icon: "fa-spoon", imgSrc: "img/baharat.png", status: "risky", ingredient: "Pul Biber", prod: "Açık pazar/aktar", edu: "Aktarlarda açıkta satılan baharatlar aynı kepçe veya kürek kullanıldığı için çapraz bulaşmaya çok açıktır. Kapalı ve sertifikalı olanlar tercih edilmelidir." },
+                    { id: "3_6", name: "Ortak Kesme Tahtası", icon: "fa-utensils", imgSrc: "img/tahta.png", status: "risky", ingredient: "Glutensiz ekmek, ahşap kesme tahtası", prod: "Ev mutfağı — ortak kullanım", edu: "Aynı kesme tahtasında önce normal ekmek, ardından glutensiz ekmek kesilirse tahta yüzeyindeki gluten kalıntıları çapraz bulaşmaya neden olur. Glutensiz ürünler için ayrı tahta kullanılmalıdır." },
+                    { id: "3_7", name: "Izgara Et", icon: "fa-fire-burner", imgSrc: "img/et.png", status: "risky", ingredient: "Dana Antrikot, Tuz", prod: "Restoran Izgarası", edu: "Et glutensizdir ancak restoranda aynı ızgarada ekmek kızartılıyorsa veya unlu bir terbiye kullanılmış etler pişiyorsa bulaşma olur." },
+                    { id: "3_8", name: "Eti Pronot Kakaolu Kurabiye", imgSrc: "img/pronot-kakao.png", status: "safe", ingredient: "Sütlü krema, pirinç unu, mısır nişastası", prod: "İzole glutensiz fabrika", edu: "Normal gofret yaprakları buğday unundan yapılırken, Pronot tamamen glutensiz unlarla ve bulaş riski olmayan hatlarda üretilir." }
+                ]
+            }
+        ];
+
+        let appState = {
+            view: 'intro', 
+            selectedModuleIndex: 0, 
+            level: null, activeCard: null, phase: 'none', isCorrect: null,
+            answered: [], score: 0, streak: 0, learnings: [], autoNextTimer: null 
+        };
+
+        function setView(viewName) { clearAutoNextTimer(); appState.view = viewName; renderApp(); }
+
+        window.goToIntro = () => setView('intro');
+        window.goToLevels = () => { appState.activeCard = null; appState.phase = 'none'; setView('levels'); };
+
+        // --- CAROUSEL (DÖNGÜ) FONKSİYONLARI ---
+        function updateCarouselUI() {
+            const total = LEVELS_DATA.length;
+            const current = appState.selectedModuleIndex;
+
+            LEVELS_DATA.forEach((lvl, index) => {
+                const el = document.getElementById('carousel-card-' + index);
+                const btn = document.getElementById('carousel-btn-' + index);
+                if(!el) return;
+
+                let diff = (index - current);
+                if (diff < -1) diff += total;
+                if (diff > 1) diff -= total;
+
+                if (diff === 0) {
+                    el.className = 'carousel-item pos-center border-brandGold shadow-[0_20px_40px_rgba(212,163,115,0.4)] overflow-hidden bg-white';
+                    el.onclick = null; 
+                    if(btn) { btn.style.display = 'flex'; btn.onclick = () => startGame(lvl.id); }
+                } else if (diff === 1) {
+                    el.className = 'carousel-item pos-right border-transparent shadow-lg cursor-pointer overflow-hidden bg-white';
+                    el.onclick = () => setModuleIndex(index);
+                    if(btn) btn.style.display = 'none';
+                } else if (diff === -1) {
+                    el.className = 'carousel-item pos-left border-transparent shadow-lg cursor-pointer overflow-hidden bg-white';
+                    el.onclick = () => setModuleIndex(index);
+                    if(btn) btn.style.display = 'none';
+                } else {
+                    el.className = 'carousel-item pos-hidden border-transparent shadow-lg overflow-hidden bg-white';
+                    if(btn) btn.style.display = 'none';
+                }
+            });
+
+            // Noktaları Güncelle
+            document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+                if(idx === current) {
+                    dot.className = 'carousel-dot w-4 h-4 md:w-5 md:h-5 rounded-full transition-all duration-300 bg-brandGold scale-110 shadow-sm';
+                } else {
+                    dot.className = 'carousel-dot w-3 h-3 md:w-4 md:h-4 rounded-full transition-all duration-300 bg-gray-300 hover:bg-gray-400 cursor-pointer mt-0.5 md:mt-1';
+                }
+            });
+        }
+
+        window.nextModule = () => { appState.selectedModuleIndex = (appState.selectedModuleIndex + 1) % LEVELS_DATA.length; updateCarouselUI(); };
+        window.prevModule = () => { appState.selectedModuleIndex = (appState.selectedModuleIndex - 1 + LEVELS_DATA.length) % LEVELS_DATA.length; updateCarouselUI(); };
+        window.setModuleIndex = (idx) => { appState.selectedModuleIndex = idx; updateCarouselUI(); };
+
+        window.startGame = (levelId) => {
+            appState.selectedModuleIndex = LEVELS_DATA.findIndex(l => l.id === levelId);
+            appState.level = LEVELS_DATA.find(l => l.id === levelId);
+            appState.answered = []; appState.score = 0; appState.streak = 0; appState.learnings = []; appState.activeCard = null; appState.phase = 'none';
+            
+            window.scrollTo(0,0);
+            
+            setView('play');
+        };
+
+        window.handleCardClick = (cardId) => {
+            if (appState.answered.includes(cardId)) return;
+            appState.activeCard = appState.level.cards.find(c => c.id === cardId);
+            appState.phase = 'question'; appState.isCorrect = null;
+            renderApp();
+        };
+
+        window.handleAnswer = (userAnswer) => {
+            const card = appState.activeCard;
+            const isCorrect = (userAnswer === card.status);
+            
+            if (isCorrect) {
+                appState.streak += 1;
+                const bonus = appState.streak > 1 ? 50 : 0;
+                appState.score += 100 + bonus;
+                
+                if (appState.streak === 5) {
+                    triggerStreakAnimation();
+                }
+                
+                appState.isCorrect = true;
+                appState.learnings.push({ name: card.name, edu: card.edu, isCorrect: true });
+                appState.answered.push(card.id);
+                
+                appState.phase = 'correct_auto';
+                renderApp();
+                
+                setTimeout(() => {
+                    if (appState.phase === 'correct_auto') {
+                        window.nextInteraction();
+                    }
+                }, 1000);
+                
+            } else {
+                appState.streak = 0;
+                appState.isCorrect = false;
+                appState.learnings.push({ name: card.name, edu: card.edu, isCorrect: false });
+                appState.answered.push(card.id);
+                appState.phase = 'feedback';
+                renderApp();
+            }
+        };
+
+        function triggerStreakAnimation() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#FF8C00', '#FFD700', '#FF4500']
+            });
+
+            const streakDiv = document.createElement('div');
+            streakDiv.className = 'fixed inset-0 pointer-events-none z-[9999] flex items-center justify-center animate-slide-up-fade';
+            streakDiv.innerHTML = `
+                <div class="flex flex-col items-center animate-scale-bounce">
+                    <i class="fa-solid fa-fire-flame-curved text-8xl md:text-9xl streak-flame animate-flame-flicker"></i>
+                    <h2 class="text-4xl md:text-6xl font-black streak-text mt-4 tracking-wider uppercase italic">Çok İyisin!</h2>
+                    <p class="text-white font-bold bg-brandDark/80 px-4 py-1 rounded-full mt-2 text-sm md:text-base border border-brandGold/50">5 Serilik Doğru Cevap 🔥</p>
+                </div>
+            `;
+            document.body.appendChild(streakDiv);
+
+            setTimeout(() => {
+                streakDiv.style.opacity = '0';
+                streakDiv.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => streakDiv.remove(), 500);
+            }, 2500);
+        }
+
+        window.closeModal = () => {
+            appState.activeCard = null; 
+            appState.phase = 'none'; 
+            renderApp();
+            
+            window.scrollTo(0,0);
+
+            if (appState.level && appState.answered.length === appState.level.cards.length) {
+                setTimeout(() => { setView('summary'); checkAndStartAutoNext(); }, 500);
+            }
+        };
+
+        window.nextInteraction = () => {
+            const nextCard = appState.level.cards.find(c => !appState.answered.includes(c.id));
+            if (nextCard) {
+                appState.activeCard = nextCard;
+                appState.phase = 'question';
+                renderApp();
+            } else {
+                window.closeModal();
+            }
+        };
+
+        function clearAutoNextTimer() { if (appState.autoNextTimer) { clearInterval(appState.autoNextTimer); appState.autoNextTimer = null; } }
+
+        function checkAndStartAutoNext() {
+            clearAutoNextTimer();
+            const nextIdx = appState.selectedModuleIndex + 1;
+            if (nextIdx < LEVELS_DATA.length) {
+                let timeLeft = 10;
+                appState.autoNextTimer = setInterval(() => {
+                    timeLeft--;
+                    const timeEl = document.getElementById('auto-next-time-val');
+                    if (timeEl) timeEl.innerText = timeLeft;
+                    if (timeLeft <= 0) { clearAutoNextTimer(); startGame(LEVELS_DATA[nextIdx].id); }
+                }, 1000);
+            }
+        }
+
+        window.cancelAutoNext = () => { clearAutoNextTimer(); const box = document.getElementById('auto-next-box'); if (box) box.style.display = 'none'; };
+        window.forceNextModule = () => { clearAutoNextTimer(); const nextIdx = appState.selectedModuleIndex + 1; if (nextIdx < LEVELS_DATA.length) startGame(LEVELS_DATA[nextIdx].id); };
+
+        const getStatusMeta = (status) => {
+            if (status === 'safe') return { text: 'Güvenli', bg: 'bg-brandGreen' };
+            if (status === 'risky') return { text: 'Çapraz Bulaşma Riski', bg: 'bg-brandGold' };
+            return { text: 'Gluten İçerir (Yasak)', bg: 'bg-brandRed' };
+        };
+
+        function renderApp() {
+            const root = document.getElementById('app-root');
+            if (appState.view === 'intro') root.innerHTML = renderIntro();
+            else if (appState.view === 'levels') { root.innerHTML = renderLevels(); setTimeout(updateCarouselUI, 50); }
+            else if (appState.view === 'play') root.innerHTML = renderPlay();
+            else if (appState.view === 'summary') root.innerHTML = renderSummary();
+        }
+
+        function renderIntro() {
+            return `
+                <div class="min-h-screen flex flex-col items-center justify-center p-4 md:p-6 text-center animate-fade relative overflow-hidden">
+                    <div class="z-10 bg-white/90 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl md:shadow-2xl max-w-2xl w-full border border-white mt-10 md:mt-12 mx-2">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-[#f3e6d7] rounded-[1rem] flex items-center justify-center shadow-lg mb-6 mx-auto transform -rotate-6 overflow-hidden">
+                            <img src="img/gluten-dedektif-logo.png" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=150&q=80'" class="w-[70%] h-[70%] object-contain" />
+                        </div>
+                        <div class="text-brandGold font-black tracking-widest uppercase text-[10px] md:text-xs mb-3">Arıg x Eti Akademi</div>
+                        <h1 class="text-3xl md:text-5xl font-black text-brandDark mb-4 leading-tight">Gluten <br/>Dedektifi</h1>
+                        <p class="text-brandGray text-sm md:text-base max-w-lg mx-auto mb-8 font-medium leading-relaxed">
+                            Çölyak diyeti bir tahmin oyunu değildir; etiket okuma sanatıdır. 
+                            Ürünleri analiz et, gizli tehlikeleri bul ve bilinç skorunu yükselt!
+                        </p>
+                        <button onclick="goToLevels()" class="game-btn bg-brandDark text-white px-8 md:px-10 py-3 md:py-4 rounded-xl md:rounded-2xl text-lg md:text-xl font-black border-brandGray hover:bg-brandGold shadow-lg flex items-center gap-3 mx-auto w-full sm:w-auto justify-center">
+                            Oyuna Başla <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLevels() {
+            let cardsHtml = LEVELS_DATA.map((lvl, index) => {
+                return `
+                    <div id="carousel-card-${index}" class="carousel-item">
+                        <div class="h-full bg-white p-6 md:p-8 flex flex-col relative justify-center items-center">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-brandBg rounded-2xl md:rounded-[1.5rem] flex items-center justify-center text-brandDark text-4xl md:text-5xl mb-4 md:mb-6 shadow-inner">
+                                <i class="fa-solid ${lvl.icon}"></i>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-black text-brandDark mb-2 md:mb-3 text-center leading-tight">${lvl.title}</h3>
+                            <p class="text-brandGray text-sm md:text-base leading-relaxed font-medium mb-6 md:mb-8 flex-grow text-center w-full">${lvl.desc}</p>
+                            
+                            <button id="carousel-btn-${index}" class="game-btn w-full bg-brandDark text-white py-3 md:py-4 rounded-xl md:rounded-2xl font-black text-lg md:text-xl border-brandGray shadow-lg flex justify-center items-center gap-2 hover:bg-brandGold transition-colors" style="display:none;">
+                                Oyuna Gir <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            let dotsHtml = LEVELS_DATA.map((_, i) => `<div id="carousel-dot-${i}" onclick="setModuleIndex(${i})" class="carousel-dot w-3 h-3 md:w-4 md:h-4 rounded-full transition-all duration-300 bg-gray-300 cursor-pointer"></div>`).join('');
+
+            return `
+                <div class="min-h-screen flex flex-col pt-6 pb-8 px-4 md:px-6 max-w-[1000px] mx-auto animate-fade overflow-hidden relative">
+                    <header class="relative flex flex-col items-center justify-center w-full z-40 mb-6 md:mb-8 mt-10 md:mt-12">
+                        <div class="inline-flex items-center gap-2 bg-brandGold/10 text-brandGold px-4 py-1.5 rounded-full font-bold text-[10px] md:text-xs mb-2 md:mb-3 border border-brandGold/20 shadow-sm">
+                            <i class="fa-solid fa-gamepad"></i> İnteraktif Deneyim
+                        </div>
+                        <h2 class="text-2xl md:text-4xl font-black text-brandDark tracking-tight mb-2 md:mb-3 drop-shadow-sm text-center">Simülasyon Modülleri</h2>
+                        <p class="text-brandGray font-medium text-xs md:text-sm flex items-center gap-2 bg-white/60 px-4 py-2 rounded-xl backdrop-blur-md shadow-sm border border-white text-center">
+                            <i class="fa-solid fa-arrows-left-right text-brandGold"></i> 
+                            Oklarla kaydır, oynamak istediğin senaryoyu seç.
+                        </p>
+                        
+                        <button onclick="goToIntro()" class="absolute right-0 top-0 md:top-2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-md flex items-center justify-center text-brandDark hover:bg-brandRed hover:text-white transition-all transform hover:scale-110 text-lg md:text-xl font-bold z-50">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </header>
+                    
+                    <div class="relative flex-grow flex items-center justify-center min-h-[350px] md:min-h-[390px] w-full mt-2">
+                        <button onclick="prevModule()" class="absolute left-0 md:left-4 z-50 w-12 h-12 md:w-14 md:h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-brandDark text-xl hover:bg-brandGold hover:text-white transition-all transform hover:scale-110 active:scale-95">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div class="relative w-full max-w-[300px] h-[370px] flex justify-center items-center perspective-1000">
+                            ${cardsHtml}
+                        </div>
+
+                        <button onclick="nextModule()" class="absolute right-0 md:right-4 z-50 w-12 h-12 md:w-14 md:h-14 bg-white rounded-full shadow-lg flex items-center justify-center text-brandDark text-xl hover:bg-brandGold hover:text-white transition-all transform hover:scale-110 active:scale-95">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="flex justify-center items-center gap-3 mt-6 md:mt-8 relative z-40">
+                        ${dotsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPlay() {
+            const level = appState.level;
+            let gridHtml = level.cards.map(card => {
+                const isDone = appState.answered.includes(card.id);
+                const isSelected = appState.activeCard && appState.activeCard.id === card.id;
+                
+                let cardClasses = "bg-white product-card cursor-pointer";
+                if (isDone) cardClasses = "bg-gray-100 border-gray-200 opacity-60 grayscale cursor-default";
+                if (isSelected) cardClasses = "bg-white border-brandDark shadow-lg ring-2 ring-brandGold/20 scale-105 z-10";
+
+                let visualHtml = card.imgSrc ? `<img src="${card.imgSrc}" alt="${card.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=150&q=80'" class="w-12 h-12 md:w-16 md:h-16 object-contain" />` : `<i class="fa-solid ${card.icon}"></i>`;
+
+                return `
+                    <button onclick="handleCardClick('${card.id}')" ${isDone ? 'disabled' : ''} class="relative p-4 md:p-6 rounded-[1.5rem] flex flex-col items-center justify-center text-center min-h-[160px] md:min-h-[200px] ${cardClasses}">
+                        ${isDone ? `<div class="absolute top-2 right-2 text-xl md:text-2xl text-brandGreen"><i class="fa-solid fa-circle-check"></i></div>` : ''}
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-3xl md:text-4xl mb-3 md:mb-4 shadow-sm overflow-hidden ${isDone ? 'bg-white/50 text-gray-400 opacity-50' : 'bg-brandBg text-brandDark'}">
+                            ${visualHtml}
+                        </div>
+                        <h4 class="font-black text-sm md:text-lg leading-snug ${isDone ? 'text-gray-500' : 'text-brandDark'}">${card.name}</h4>
+                    </button>
+                `;
+            }).join('');
+
+            let modalHtml = '';
+            if (appState.activeCard) {
+                const card = appState.activeCard;
+                let modalContent = '';
+                let headerVisualHtml = card.imgSrc ? `<img src="${card.imgSrc}" alt="${card.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=150&q=80'" class="w-10 h-10 md:w-12 md:h-12 object-contain" />` : `<i class="fa-solid ${card.icon}"></i>`;
+
+                if (appState.phase === 'question') {
+                    modalContent = `
+                        <div class="animate-fade px-1 md:px-2">
+                            <div class="realistic-label p-4 md:p-6 mb-6 md:mb-8 w-full">
+                                <div class="border-b-2 border-[#1a1a1a] pb-2 mb-3 md:mb-4 flex justify-between items-end">
+                                    <h4 class="text-xl md:text-2xl font-black uppercase text-[#1a1a1a] tracking-tighter">İçerik Etiketi</h4>
+                                    <i class="fa-solid fa-barcode text-3xl md:text-4xl text-[#1a1a1a]"></i>
+                                </div>
+                                <p class="text-sm md:text-base font-bold text-gray-900 leading-snug font-mono break-words">
+                                    ${card.ingredient}
+                                </p>
+                                <div class="mt-4 md:mt-5 pt-3 border-t-2 border-dashed border-gray-400 font-mono text-[10px] md:text-xs uppercase font-black text-brandRed">
+                                    Üretim Notu: <span class="text-gray-900 ml-1">${card.prod}</span>
+                                </div>
+                            </div>
+                            <h4 class="text-lg md:text-xl font-black text-brandDark mb-4 md:mb-6 text-center">Bu ürün çölyak için güvenli mi?</h4>
+                            <div class="flex flex-col gap-3">
+                                <button onclick="handleAnswer('safe')" class="game-btn w-full bg-white border-2 border-brandGreen border-b-[4px] md:border-b-[6px] text-brandGreen hover:bg-brandGreen hover:text-white p-3 md:p-4 rounded-xl md:rounded-2xl font-black text-sm md:text-lg flex justify-between items-center">
+                                    <span class="flex items-center gap-2 md:gap-3"><i class="fa-solid fa-shield-check text-xl md:text-2xl"></i> Güvenli</span>
+                                </button>
+                                <button onclick="handleAnswer('risky')" class="game-btn w-full bg-white border-2 border-brandGold border-b-[4px] md:border-b-[6px] text-brandGold hover:bg-brandGold hover:text-white p-3 md:p-4 rounded-xl md:rounded-2xl font-black text-sm md:text-lg flex justify-between items-center">
+                                    <span class="flex items-center gap-2 md:gap-3"><i class="fa-solid fa-triangle-exclamation text-xl md:text-2xl"></i> Bulaş Riski Var</span>
+                                </button>
+                                <button onclick="handleAnswer('unsafe')" class="game-btn w-full bg-white border-2 border-brandRed border-b-[4px] md:border-b-[6px] text-brandRed hover:bg-brandRed hover:text-white p-3 md:p-4 rounded-xl md:rounded-2xl font-black text-sm md:text-lg flex justify-between items-center">
+                                    <span class="flex items-center gap-2 md:gap-3"><i class="fa-solid fa-ban text-xl md:text-2xl"></i> Gluten İçerir</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else if (appState.phase === 'correct_auto') {
+                    modalContent = `
+                        <div class="animate-fade flex flex-col text-center mt-4 md:mt-8 items-center justify-center py-8 md:py-12">
+                            <div class="w-24 h-24 md:w-28 md:h-28 mx-auto rounded-full flex items-center justify-center text-5xl md:text-6xl mb-6 shadow-xl bg-brandGreen text-white animate-scale-bounce">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="text-3xl md:text-4xl font-black mb-3 text-brandGreen">Harika Tespit!</h4>
+                            <p class="text-brandGray font-bold text-lg md:text-xl">Sıradaki ürüne geçiliyor...</p>
+                        </div>
+                    `;
+                } else if (appState.phase === 'feedback') {
+                    const isCorrect = appState.isCorrect;
+                    const meta = getStatusMeta(card.status);
+                    modalContent = `
+                        <div class="animate-fade flex flex-col text-center mt-2 md:mt-4">
+                            <div class="w-20 h-20 md:w-24 md:h-24 mx-auto rounded-full flex items-center justify-center text-4xl md:text-5xl mb-4 md:mb-6 shadow-lg ${isCorrect ? 'bg-brandGreen text-white' : 'bg-brandRed text-white animate-shake'}">
+                                <i class="fa-solid ${isCorrect ? 'fa-check' : 'fa-xmark'}"></i>
+                            </div>
+                            <h4 class="text-2xl md:text-3xl font-black mb-4 ${isCorrect ? 'text-brandGreen' : 'text-brandRed'}">${isCorrect ? 'Harika Tespit!' : 'Yanlış Karar!'}</h4>
+                            <div class="bg-white p-4 md:p-6 rounded-2xl mb-6 md:mb-8 border border-gray-200 shadow-sm text-left">
+                                <div class="text-xs font-bold text-brandGray uppercase mb-2 flex items-center gap-1.5"><i class="fa-solid fa-microscope text-brandGold"></i> Uzman Açıklaması</div>
+                                <p class="text-sm md:text-base font-bold text-brandDark leading-snug">${card.edu}</p>
+                                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center gap-2 md:gap-3">
+                                    <span class="text-xs font-bold text-brandGray uppercase">Gerçek Durum:</span>
+                                    <span class="inline-block px-3 py-1.5 rounded-lg font-black text-xs md:text-sm ${meta.bg} text-white w-max">${meta.text}</span>
+                                </div>
+                            </div>
+                            <button onclick="nextInteraction()" class="game-btn mt-auto w-full bg-brandDark text-white py-3 md:py-4 rounded-xl text-base md:text-lg font-black border-brandGray hover:bg-brandGold shadow-md flex justify-center items-center gap-2">
+                                Anladım, Sıradaki Soru <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                modalHtml = `
+                    <div class="glass-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 animate-fade">
+                        <div class="bg-[#F5EFE6] w-full max-w-xl rounded-[2rem] overflow-hidden shadow-2xl flex flex-col max-h-[90vh] relative z-50 border-[3px] border-white animate-pop-in">
+                            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full shadow-md text-brandGray hover:bg-brandRed hover:text-white font-bold flex items-center justify-center transition-all z-[100] text-lg cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <div class="p-6 md:p-8 overflow-y-auto">
+                                <div class="flex items-center gap-3 md:gap-4 mb-6 pb-4 border-b border-gray-300">
+                                    <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded-xl flex items-center justify-center text-2xl md:text-3xl text-brandDark shadow-sm border border-gray-100 flex-shrink-0 overflow-hidden">
+                                        ${headerVisualHtml}
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-black text-brandGold uppercase tracking-widest mb-0.5 border-b border-brandGold/30 pb-0.5 inline-block">İncelenen Ürün</div>
+                                        <h3 class="text-lg md:text-xl font-black text-brandDark leading-tight">${card.name}</h3>
+                                    </div>
+                                </div>
+                                ${modalContent}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="min-h-screen flex flex-col bg-brandBg animate-fade pb-6 md:pb-10 max-w-[1000px] mx-auto">
+                    <header class="bg-white px-4 md:px-6 py-3 md:py-4 shadow-sm flex flex-col sm:flex-row justify-between items-center z-10 gap-3 border-b border-gray-200">
+                        <div class="flex items-center gap-3 md:gap-4 w-full sm:w-auto">
+                            <button onclick="goToLevels()" class="text-brandGray hover:text-brandDark w-10 h-10 md:w-12 md:h-12 bg-brandBg rounded-full flex items-center justify-center transition shadow-inner font-bold text-base md:text-lg">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <div>
+                                <h2 class="font-black text-brandDark text-base md:text-xl leading-tight">${level.title}</h2>
+                                <div class="text-[10px] md:text-xs font-bold text-brandGold tracking-wider mt-0.5">GÖREV: ${appState.answered.length}/${level.cards.length}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 md:gap-4 w-full sm:w-auto justify-center sm:justify-end">
+                            <div class="flex items-center gap-2 bg-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl shadow-sm border border-gray-200">
+                                <i class="fa-solid fa-star text-brandGold text-lg md:text-xl"></i>
+                                <div class="flex flex-col">
+                                    <span class="text-[9px] text-brandGray font-bold uppercase leading-none">Skor</span>
+                                    <span class="font-black text-brandDark leading-none text-base md:text-xl mt-0.5">${appState.score}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-xl shadow-sm border transition-colors ${appState.streak >= 2 ? 'bg-orange-100 border-orange-300' : 'bg-white border-gray-200'}">
+                                <i class="fa-solid fa-fire text-lg md:text-xl ${appState.streak >= 2 ? 'text-orange-500' : 'text-gray-300'}"></i>
+                                <div class="flex flex-col">
+                                    <span class="text-[9px] text-brandGray font-bold uppercase leading-none">Seri</span>
+                                    <span class="font-black leading-none text-base md:text-xl mt-0.5 ${appState.streak >= 2 ? 'text-orange-600' : 'text-brandDark'}">x${appState.streak}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+                    <div class="p-4 md:p-8 flex-grow w-full">
+                        <div class="text-center mb-6 md:mb-8">
+                            <h3 class="text-xl md:text-2xl font-black text-brandDark mb-1 md:mb-2">Ürünleri İncele</h3>
+                            <p class="text-brandGray text-xs md:text-sm font-medium">Bir kart seç ve etiketi okumaya başla.</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+                            ${gridHtml}
+                        </div>
+                    </div>
+                    ${modalHtml}
+                </div>
+            `;
+        }
+
+        function renderSummary() {
+            const totalCards = appState.level.cards.length;
+            const correctCount = appState.learnings.filter(l => l.isCorrect).length;
+            const percentage = Math.round((correctCount / totalCards) * 100);
+
+            const nextIdx = appState.selectedModuleIndex + 1;
+            const hasNextModule = nextIdx < LEVELS_DATA.length;
+
+            let learningsHtml = appState.learnings.map(l => `
+                <div class="flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="mt-0.5 text-xl md:text-2xl ${l.isCorrect ? 'text-brandGreen' : 'text-brandRed'} flex-shrink-0">
+                        <i class="fa-solid ${l.isCorrect ? 'fa-check-circle' : 'fa-circle-exclamation'}"></i>
+                    </div>
+                    <div>
+                        <span class="font-black text-sm md:text-base text-brandDark block mb-1">${l.name}</span>
+                        <span class="text-xs md:text-sm text-brandGray font-medium leading-snug block">${l.edu}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="min-h-screen py-6 md:py-10 px-4 md:px-6 flex flex-col items-center justify-center animate-fade bg-brandDark">
+                    <div class="bg-white max-w-3xl w-full rounded-[2rem] md:rounded-[3rem] shadow-2xl p-6 md:p-10 text-center relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-24 md:h-32 bg-brandBg -z-0"></div>
+                        <div class="w-24 h-24 md:w-32 md:h-32 mx-auto bg-white rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.1)] flex items-center justify-center text-4xl md:text-5xl relative z-10 mb-6 border-[6px] border-brandGold">
+                            ${percentage === 100 ? '🏆' : percentage >= 50 ? '⭐' : '📚'}
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-brandDark mb-2 md:mb-3 relative z-10">Analiz Raporu</h2>
+                        <p class="text-brandGray text-sm md:text-base mb-8 md:mb-10 font-medium relative z-10">"${appState.level.title}" modülünü başarıyla tamamladın.</p>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 mb-8 md:mb-10">
+                            <div class="bg-brandBg px-6 py-5 md:px-8 md:py-6 rounded-2xl w-full sm:w-1/2 border border-[#eaddc7]">
+                                <div class="text-[10px] md:text-xs font-black text-brandGray uppercase tracking-widest mb-1 md:mb-2">Nihai Skor</div>
+                                <div class="text-4xl md:text-5xl font-black text-brandGold">${appState.score}</div>
+                            </div>
+                            <div class="bg-brandBg px-6 py-5 md:px-8 md:py-6 rounded-2xl w-full sm:w-1/2 border border-[#eaddc7]">
+                                <div class="text-[10px] md:text-xs font-black text-brandGray uppercase tracking-widest mb-1 md:mb-2">Başarı Oranı</div>
+                                <div class="text-4xl md:text-5xl font-black ${percentage >= 50 ? 'text-brandGreen' : 'text-brandRed'}">
+                                    %${percentage}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-left bg-gray-50 rounded-2xl md:rounded-[1.5rem] p-5 md:p-8 mb-8 md:mb-10 border border-gray-100 shadow-inner">
+                            <h4 class="font-black text-brandDark mb-4 md:mb-6 flex items-center gap-3 text-lg md:text-xl">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-white flex items-center justify-center text-sm"><i class="fa-solid fa-lightbulb"></i></div> 
+                                Neler Öğrendik?
+                            </h4>
+                            <div class="space-y-3 md:space-y-4 max-h-[300px] overflow-y-auto pr-2">
+                                ${learningsHtml}
+                            </div>
+                        </div>
+
+                        ${hasNextModule ? `
+                            <div id="auto-next-box" class="bg-brandBg border border-brandGold rounded-2xl p-5 md:p-6 mb-8 text-center relative overflow-hidden shadow-sm">
+                                <div class="absolute bottom-0 left-0 h-2 bg-brandGold animate-progress-shrink"></div>
+                                <h4 class="text-base md:text-lg font-black text-brandDark mb-4">Sıradaki modüle geçiliyor... (<span id="auto-next-time-val">10</span>s)</h4>
+                                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                                    <button onclick="forceNextModule()" class="game-btn bg-brandDark text-white px-5 py-2.5 rounded-lg font-black hover:bg-brandGold transition text-sm">
+                                        Hemen Geç <i class="fa-solid fa-forward"></i>
+                                    </button>
+                                    <button onclick="cancelAutoNext()" class="bg-white text-brandGray border border-gray-300 px-5 py-2.5 rounded-lg font-black hover:bg-gray-100 transition text-sm">
+                                        İptal Et
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="bg-brandGreen/10 border border-brandGreen rounded-2xl p-6 mb-8 text-center">
+                                <h4 class="text-lg md:text-xl font-black text-brandGreen mb-2"><i class="fa-solid fa-check-double"></i> Tüm Eğitimleri Tamamladın!</h4>
+                                <p class="text-brandDark font-medium text-xs md:text-sm">Büyük ödül için karavan rotamıza katılmayı unutma.</p>
+                            </div>
+                        `}
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
+                            <button onclick="goToLevels()" class="game-btn bg-white border-2 border-brandDark border-b-[4px] text-brandDark px-6 py-3 md:px-8 md:py-4 rounded-xl font-black hover:bg-brandBg transition text-sm md:text-base w-full sm:w-auto">
+                                Modül Seçimi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market | Arıg - Güvenli Glutensiz Alışveriş</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <style>
+        /* --- MARKET İÇİN BLOG TARZI KART TASARIMI --- */
+        
+        .market-section { padding: 60px 0 100px 0; background-color: #FAF9F6; }
+        
+        .market-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* --- SIDEBAR (Sadeleştirilmiş) --- */
+        .sidebar {
+            background: #fff; padding: 30px; border-radius: 24px; border: 1px solid #f0f0f0;
+            position: sticky; top: 110px; max-height: 85vh; overflow-y: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px dashed #eee; }
+        .sidebar-header h3 { font-size: 18px; font-family: "RL Folklor", serif; color: #4A3B32; }
+        .clear-filter { font-size: 12px; color: #D4A373; cursor: pointer; border: none; background: none; font-weight: 700; text-decoration: underline; }
+
+        .filter-group { margin-bottom: 30px; }
+        .filter-group h4 { font-size: 14px; font-weight: 700; margin-bottom: 15px; color: #4A3B32; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .filter-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; color: #666; cursor: pointer; transition: 0.2s; }
+        .filter-item:hover { color: #D4A373; transform: translateX(5px); }
+        .filter-item input { width: 18px; height: 18px; accent-color: #D4A373; cursor: pointer; }
+
+        /* --- GRID ALANI --- */
+        .products-area { min-width: 0; }
+        
+        .top-bar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee;
+        }
+        .res-count { font-size: 15px; font-weight: 600; color: #666; }
+        .sort-select { padding: 10px 20px; border-radius: 50px; border: 1px solid #ddd; outline: none; cursor: pointer; background: #fff; font-family: inherit; font-size: 14px; color: #4A3B32; }
+
+        .product-grid {
+            display: grid;
+            /* Kartlar blog tarzı olduğu için biraz daha geniş yer kaplamalı */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* --- BLOG TARZI ÜRÜN KARTI --- */
+        .product-card {
+            background: #fff; 
+            border-radius: 24px; /* Çok yuvarlak köşeler */
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            position: relative; 
+            display: flex; 
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid transparent; /* Kenarlık yok, sadece hoverda */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); /* Yumuşak gölge */
+        }
+        
+        .product-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(212, 163, 115, 0.15); /* Renkli gölge */
+            border-color: rgba(212, 163, 115, 0.2);
+        }
+
+        /* Görsel Alanı (Blog Kapak Fotoğrafı Gibi) */
+        .pc-img {
+            height: 220px; /* Daha yüksek görsel */
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #f9f9f9;
+        }
+        .pc-img img { 
+            width: 100%; height: 100%; 
+            object-fit: cover; /* Resmi tamamen doldur */
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .pc-img img { transform: scale(1.1); }
+
+        /* Rozetler (Daha yumuşak) */
+        .badge-risk {
+            position: absolute; top: 20px; left: 20px; 
+            padding: 6px 14px; border-radius: 30px; /* Tam oval */
+            font-size: 11px; font-weight: 800; color: #fff; z-index: 2;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .badge-risk.safe { background: #2A9D8F; }
+        .badge-risk.mid { background: #F4A261; }
+
+        /* İçerik Gövdesi */
+        .pc-body { 
+            padding: 25px; 
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+            text-align: left; 
+        }
+        
+        .pc-brand { 
+            font-size: 11px; text-transform: uppercase; font-weight: 800; 
+            color: #D4A373; letter-spacing: 1px; margin-bottom: 8px; 
+        }
+
+        .pc-title { 
+            font-family: "RL Folklor", serif; /* Marka fontu */
+            font-size: 20px; line-height: 1.3; color: #4A3B32; margin-bottom: 10px;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        /* Yıldızlar */
+        .rating-container {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 15px;
+        }
+        .stars { color: #F4A261; font-size: 12px; } 
+        .review-count { font-size: 12px; color: #999; font-weight: 500; }
+
+        /* Fiyat ve Aksiyon */
+        .pc-footer { 
+            margin-top: auto; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px dashed #eee;
+        }
+        
+        .price-box { display: flex; flex-direction: column; }
+        .current-price { font-size: 22px; font-weight: 800; color: #4A3B32; font-family: "Bahnschrift", sans-serif; }
+        .unit-tag { font-size: 12px; color: #999; font-weight: 400; }
+
+        /* Blog Tarzı Yuvarlak Buton */
+        .add-btn-round {
+            width: 45px; height: 45px;
+            background: #4A3B32; 
+            color: #fff; 
+            border: none; 
+            border-radius: 50%; /* Tam yuvarlak */
+            font-size: 18px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .add-btn-round:hover { 
+            background: #D4A373; 
+            transform: rotate(90deg); /* Hover'da dönme efekti */
+        }
+
+        /* --- EMPTY STATE --- */
+        .empty-state { grid-column: 1/-1; text-align: center; padding: 80px 0; color: #999; display: none; }
+        .empty-state i { font-size: 50px; margin-bottom: 20px; color: #eee; }
+
+        /* MOBIL */
+        @media (max-width: 900px) {
+            .market-layout { grid-template-columns: 1fr; gap: 20px; }
+            .sidebar { display: none; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); gap: 25px; } /* Mobilde tekli büyük kartlar */
+            .pc-img { height: 200px; }
+            .pc-title { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+   <header>
+    <div class="container header-grid">
+        
+        <nav class="nav-left desktop-only">
+            <ul>
+    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+    <li><a href="market.html" class="nav-link active">Market</a></li> <li><a href="analiz.html" class="nav-link">Analiz Et</a></li>
+</ul>
+        </nav>
+
+        <div class="logo-area">
+            <a href="index.html">
+                <img src="img/arig-logo.svg" alt="Arıg Logo" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="nav-right desktop-only">
+            <ul class="secondary-links">
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="tarifler.html" class="nav-link">Tarifler</a></li>
+                <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+
+            <div class="action-group">
+                <div class="cart-icon" id="cartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                
+                <span class="divider"></span>
+
+                <a href="giris.html" class="btn-login-light">Giriş Yap</a>
+            </div>
+        </nav>
+
+        <div class="hamburger-menu" id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+</header>
+
+    <section class="blog-hero-v2">
+        <div class="container">
+            <div class="bh-content">
+                <span class="bh-tag">ARIG MARKET</span>
+                <h1>GLUTENSİZ ÜRÜN MARKETİ</h1>
+                <p>Güvenilir glutensiz markalar, tek bir noktada.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="market-section">
+        <div class="container market-layout">
+            
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Filtreler</h3>
+                    <button class="clear-filter" onclick="resetFilters()">Temizle</button>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Kategoriler</h4>
+                    <label class="filter-item"><input type="checkbox" name="category" value="un"> Un & Ekmek</label>
+                    <label class="filter-item"><input type="checkbox" name="category" value="makarna"> Makarna</label>
+                    <label class="filter-item"><input type="checkbox" name="category" value="atistirmalik"> Atıştırmalık</label>
+                    <label class="filter-item"><input type="checkbox" name="category" value="tatli"> Tatlı</label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Markalar</h4>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="eti"> Eti</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="schar"> Schär</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="sinangil"> Sinangil</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="tk"> Tarım Kredi</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="barilla"> Tada</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="zuber"> Glutensiz Ada</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="wasa"> Ege</label>
+                    <label class="filter-item"><input type="checkbox" name="brand" value="fellas"> Fabrika</label>
+                </div>
+            </aside>
+
+            <main class="products-area">
+                
+                <div class="top-bar">
+                    <span class="res-count" id="resultCount">Yükleniyor...</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="recom">Önerilen</option>
+                        <option value="priceAsc">Fiyat Artan</option>
+                        <option value="priceDesc">Fiyat Azalan</option>
+                    </select>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <i class="fa-solid fa-filter-circle-xmark"></i>
+                    <h3>Bu filtrelere uygun ürün bulunamadı.</h3>
+                    <button class="add-btn" onclick="resetFilters()" style="margin: 10px auto;">Filtreleri Temizle</button>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="col brand-col">
+                <h4>ARIG</h4>
+                <p>Glutensiz yaşamın güvenilir ekosistemi. Teknoloji ve gıdanın en saf hali.</p>
+            </div>
+            <div class="col links-col">
+                <h4>KEŞFET</h4>
+                <ul>
+                    <li><a href="index.html#app-download">Uygulama</a></li>
+                    <li><a href="market.html">Market</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="tarifler.html">Tarifler</a></li>
+                    <li><a href="eti.html">Glutensiz Karavan</a></li>
+                </ul>
+            </div>
+            <div class="col links-col">
+                <h4>KURUMSAL</h4>
+                <ul>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="gizlilik.html">Gizlilik</a></li>
+                    <li><a href="kullanim-kosullari.html">Kullanım Koşulları</a></li>
+                    <li><a href="sss.html">S.S.S.</a></li>
+                </ul>
+            </div>
+            <div class="col newsletter-col">
+                <h4>BÜLTEN</h4>
+                <div class="input-group">
+                    <input type="email" placeholder="E-posta adresin">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="socials">
+                    <a href="https://www.instagram.com/glutensizarig/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@glutensizAr%C4%B1g" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Arıg Teknoloji ve Gıda A.Ş. Tüm hakları saklıdır. | <a href="kullanim-kosullari.html" style="color:inherit; text-decoration: underline;">Kullanım Koşulları</a></p>
+        </div>
+    </footer>
+
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header-panel"><h3>Sepetim</h3><button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="cartItemsContainer" class="cart-items-container"></div>
+        <div class="cart-footer-panel">
+            <div class="cart-total-row"><span>Toplam:</span><span id="cartTotalPrice">0.00₺</span></div>
+            <button class="btn-checkout">Sepeti Onayla</button>
+        </div>
+    </aside>
+
+    <nav class="app-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ana Sayfa</span></a>
+        <a href="market.html" class="nav-item active"><i class="fa-solid fa-shop"></i><span>Market</span></a>
+        <div class="nav-center-wrapper"><a href="analiz.html" class="nav-center-btn"><i class="fa-solid fa-barcode"></i></a></div>
+        <a href="tarifler.html" class="nav-item"><i class="fa-solid fa-utensils"></i><span>Tarifler</span></a>
+        <a href="blog.html" class="nav-item"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a>
+    </nav>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('productGrid');
+            const resCount = document.getElementById('resultCount');
+            const emptyState = document.getElementById('emptyState');
+            
+            if(window.updateCartUI) window.updateCartUI();
+
+            const products = typeof allProductsDB !== 'undefined' ? allProductsDB : [];
+
+            function getStarHTML(rating) {
+                let html = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rating) {
+                        html += '<i class="fa-solid fa-star"></i>';
+                    } else if (i - 0.5 <= rating) {
+                        html += '<i class="fa-solid fa-star-half-stroke"></i>';
+                    } else {
+                        html += '<i class="fa-regular fa-star"></i>';
+                    }
+                }
+                return html;
+            }
+
+            function renderProducts() {
+                if(!grid) return;
+                grid.innerHTML = '';
+                
+                const cats = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(c=>c.value);
+                const brands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map(c=>c.value);
+                const risks = Array.from(document.querySelectorAll('input[name="risk"]:checked')).map(c=>c.value);
+                const sortVal = document.getElementById('sortSelect').value;
+
+                let filtered = products.filter(p => {
+                    const cMatch = cats.length === 0 || cats.includes(p.cat);
+                    const bMatch = brands.length === 0 || brands.includes(p.brand) || (brands.includes('schar') && (p.brand === 'wasa' || p.brand === 'droetker')); 
+                    const rMatch = risks.length === 0 || risks.includes(p.risk);
+                    return cMatch && bMatch && rMatch;
+                });
+
+                if(sortVal === 'priceAsc') filtered.sort((a,b) => a.price - b.price);
+                if(sortVal === 'priceDesc') filtered.sort((a,b) => b.price - a.price);
+
+                if(resCount) resCount.innerText = `${filtered.length} Ürün Listeleniyor`;
+
+                if(filtered.length === 0) {
+                    emptyState.style.display = 'block';
+                    grid.style.display = 'none';
+                } else {
+                    emptyState.style.display = 'none';
+                    grid.style.display = 'grid';
+                }
+
+                filtered.forEach(p => {
+                    const isSafe = p.risk === 'dusuk';
+                    const riskClass = isSafe ? 'safe' : 'mid';
+                    const riskText = isSafe ? 'RİSKSİZ' : 'DİKKAT';
+                    
+                    const card = document.createElement('div');
+card.className = 'product-card';
+// ID'yi URL'e ekliyoruz: ?id=${p.id}
+card.onclick = function() {
+    window.location.href = `product-detail.html?id=${p.id}`;
+};
+// Sepete ekle butonuna tıklayınca sayfa değişmesin diye stopPropagation eklemeliyiz:
+// Buton HTML'ini şöyle güncelle:
+// <button class="add-btn" onclick="event.stopPropagation(); addToCartLocal(...)"> ... </button>
+                    
+                    // BLOG TARZI KART HTML
+                    card.innerHTML = `
+                        <span class="badge-risk ${riskClass}">${riskText}</span>
+                        <div class="pc-img">
+                            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300?text=Resim+Yok'">
+                        </div>
+                        <div class="pc-body">
+                            <span class="pc-brand">${p.brand}</span>
+                            <div class="pc-title">${p.name}</div>
+                            
+                            <div class="rating-container">
+                                <div class="stars">${getStarHTML(p.rating)}</div>
+                                <span class="review-count">(${p.reviews})</span>
+                            </div>
+
+                            <div class="pc-footer">
+                                <div class="price-box">
+                                    <span class="current-price">${p.price.toFixed(2)}₺</span>
+                                    <span class="unit-tag">${p.unit}</span>
+                                </div>
+                               <button class="add-btn-round" onclick="event.stopPropagation(); addToCartLocal('${p.name}', ${p.price}, '${p.img}')">
+    <i class="fa-solid fa-basket-shopping"></i>
+</button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            window.addToCartLocal = function(name, price, img) {
+                if(typeof addToCart === 'function') {
+                    addToCart({name: name, price: price, image: img});
+                } else {
+                    const btn = event.currentTarget;
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    btn.style.background = '#2E7D32';
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '#4A3B32';
+                    }, 1000);
+                }
+            };
+
+            window.resetFilters = function() {
+                document.querySelectorAll('input').forEach(i => i.checked = false);
+                document.querySelector('input[value="dusuk"]').checked = true;
+                renderProducts();
+            };
+
+            document.querySelectorAll('input').forEach(i => i.addEventListener('change', renderProducts));
+            document.getElementById('sortSelect').addEventListener('change', renderProducts);
+
+            renderProducts();
+        });
+    </script>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+<aside id="mobileMenuSidebar" class="mobile-menu-sidebar">
+    <div class="mm-header">
+        <h3>Menü</h3>
+        <button id="closeMobileMenuBtn" class="mm-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="mm-content">
+        <ul class="mm-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="market.html"><i class="fa-solid fa-shop"></i> Market</a></li>
+            <li><a href="analiz.html"><i class="fa-solid fa-barcode"></i> Analiz Et</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+            <li><a href="tarifler.html"><i class="fa-solid fa-utensils"></i> Tarifler</a></li>
+            <li><a href="iletisim.html"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+
+        <div class="mm-footer">
+            <a href="giris.html" class="btn-mm-login">Giriş Yap</a>
+            <a href="kayit-ol.html" class="btn-mm-register">Kayıt Ol</a>
+        </div>
+    </div>
+</aside>
+
+</body>
+</html>
